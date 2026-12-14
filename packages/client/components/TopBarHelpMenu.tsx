@@ -1,6 +1,6 @@
 import useBreakpoint from '~/hooks/useBreakpoint'
 import {Breakpoint, ExternalLinks} from '~/types/constEnums'
-import {Bookmark, Comment, Keyboard} from '~/ui/icons'
+import {Bookmark, Code, Comment, Keyboard} from '~/ui/icons'
 import useSWVersion from '../hooks/useSWVersion'
 import {MenuContent} from '../ui/Menu/MenuContent'
 import {MenuItem} from '../ui/Menu/MenuItem'
@@ -21,6 +21,9 @@ const TopBarHelpMenu = (props: Props) => {
   }
   const gotoContact = () => {
     window.open(ExternalLinks.CONTACT, '_blank', 'noreferrer')
+  }
+  const gotoSourceCode = () => {
+    window.open(ExternalLinks.SOURCE_CODE, '_blank', 'noreferrer')
   }
   const gotoVersion = () => {
     window.open(
@@ -44,6 +47,10 @@ const TopBarHelpMenu = (props: Props) => {
       <MenuItem className={itemClassName} onSelect={gotoContact}>
         <Comment className={iconClassName} />
         {'Get help'}
+      </MenuItem>
+      <MenuItem className={itemClassName} onSelect={gotoSourceCode}>
+        <Code className={iconClassName} />
+        {'Source code'}
       </MenuItem>
       <MenuItem className='text-fg-muted text-xs' onSelect={gotoVersion}>
         Version {__APP_VERSION__}
