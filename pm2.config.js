@@ -3,7 +3,7 @@ module.exports = {
     {
       name: 'Web Server',
       script: 'dist/web.js',
-      instances: 2,
+      instances: 1,
       increment_var: 'PORT',
       instance_var: 'SERVER_ID',
       autorestart: true,
