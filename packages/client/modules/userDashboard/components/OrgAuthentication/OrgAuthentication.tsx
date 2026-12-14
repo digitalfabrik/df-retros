@@ -26,7 +26,6 @@ const OrgAuthentication = (props: Props) => {
             ...OAuthProviderList_organization
             isOrgAdmin
             showOAuthProvider: featureFlag(featureName: "oauthProvider")
-            scimEnabled: featureFlag(featureName: "SCIM")
           }
         }
       }
@@ -39,7 +38,7 @@ const OrgAuthentication = (props: Props) => {
   if (!organization) {
     return null
   }
-  const {isOrgAdmin, showOAuthProvider, scimEnabled} = organization
+  const {isOrgAdmin, showOAuthProvider} = organization
 
   return (
     <div className='space-y-6'>
@@ -53,7 +52,6 @@ const OrgAuthentication = (props: Props) => {
                 key={saml.id}
                 samlRef={saml}
                 isOrgAdmin={isOrgAdmin}
-                scimEnabled={!!scimEnabled}
                 isOpen={openSAMLId === saml.id}
                 onToggle={() => setOpenSAMLId(openSAMLId === saml.id ? undefined : saml.id)}
               />

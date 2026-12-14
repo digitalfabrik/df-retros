@@ -55,7 +55,6 @@ const orgPlanDetails: Record<TierEnum, PlanDetails> = {
     note: 'Flat annual price, no surprise bills',
     included: [
       {title: 'SAML single sign-on'},
-      {title: 'SCIM user provisioning'},
       {title: 'Domain allowlisting,', detail: 'so only your people can join'},
       {title: 'Org admins', detail: 'who manage SSO, integrations and org settings'},
       {title: 'Self-hosted Jira Data Center and GitLab'},

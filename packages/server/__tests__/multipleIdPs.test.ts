@@ -41,7 +41,6 @@ const querySAMLs = (orgId: string, cookie: string) =>
               id
               domains
               metadataURL
-              scimAuthenticationType
             }
           }
         }
@@ -80,12 +79,11 @@ test('an organization can own multiple identity providers', async () => {
     await setupOrgWithTwoIdPs()
   const res = await querySAMLs(orgId, cookie)
   expect(res.data.viewer.organization.samls).toEqual([
-    {id: parentSlug, domains: [parentDomain], metadataURL: null, scimAuthenticationType: null},
+    {id: parentSlug, domains: [parentDomain], metadataURL: null},
     {
       id: subsidiarySlug,
       domains: [subsidiaryDomain],
-      metadataURL: null,
-      scimAuthenticationType: null
+      metadataURL: null
     }
   ])
 })
@@ -94,71 +92,6 @@ test('non-enterprise orgs get null samls without losing the organization', async
   const {orgId, cookie} = await createOrgAdmin(getTestEmail(getTestDomain()))
   const res = await querySAMLs(orgId, cookie)
   expect(res.data.viewer.organization).toMatchObject({id: orgId, samls: null})
-})
-
-const UPDATE_SCIM = `
-  mutation UpdateSCIM($samlId: ID!, $authenticationType: SCIMAuthenticationTypeEnum) {
-    updateSCIM(samlId: $samlId, authenticationType: $authenticationType) {
-      scimBearerToken
-      saml {
-        id
-        scimAuthenticationType
-      }
-    }
-  }
-`
-
-test('SCIM credentials are scoped to one identity provider', async () => {
-  const {orgId, cookie, parentSlug, subsidiarySlug} = await setupOrgWithTwoIdPs()
-  const res = await sendPublic({
-    query: UPDATE_SCIM,
-    variables: {samlId: subsidiarySlug, authenticationType: 'bearerToken'},
-    cookie
-  })
-  expect(res.data.updateSCIM).toMatchObject({
-    scimBearerToken: expect.any(String),
-    saml: {id: subsidiarySlug, scimAuthenticationType: 'bearerToken'}
-  })
-  const {samls} = (await querySAMLs(orgId, cookie)).data.viewer.organization
-  expect(samls.find(({id}: {id: string}) => id === parentSlug).scimAuthenticationType).toBeNull()
-})
-
-test("an org admin cannot change another org's identity provider", async () => {
-  const {subsidiarySlug} = await setupOrgWithTwoIdPs()
-  const {cookie: outsiderCookie} = await createOrgAdmin(getTestEmail(getTestDomain()))
-  const res = await sendPublic({
-    query: UPDATE_SCIM,
-    variables: {samlId: subsidiarySlug, authenticationType: 'bearerToken'},
-    cookie: outsiderCookie
-  })
-  expect(res.errors).toMatchObject([{message: 'Viewer is not on Organization'}])
-  const row = await getKysely()
-    .selectFrom('SAML')
-    .select('scimAuthenticationType')
-    .where('id', '=', subsidiarySlug)
-    .executeTakeFirstOrThrow()
-  expect(row.scimAuthenticationType).toBeNull()
-})
-
-test('an orphan identity provider is not editable', async () => {
-  const {cookie, subsidiarySlug} = await setupOrgWithTwoIdPs()
-  await getKysely()
-    .updateTable('SAML')
-    .set({orgId: null})
-    .where('id', '=', subsidiarySlug)
-    .execute()
-  const res = await sendPublic({
-    query: UPDATE_SCIM,
-    variables: {samlId: subsidiarySlug, authenticationType: 'bearerToken'},
-    cookie
-  })
-  expect(res.errors).toMatchObject([{message: 'Organization not found'}])
-  const row = await getKysely()
-    .selectFrom('SAML')
-    .select('scimAuthenticationType')
-    .where('id', '=', subsidiarySlug)
-    .executeTakeFirstOrThrow()
-  expect(row.scimAuthenticationType).toBeNull()
 })
 
 test('per-IdP metadata files are publicly fetchable by the metadata fetcher', async () => {
@@ -176,7 +109,6 @@ const DISCONNECT_SAML = `
         id
         domains
         metadataURL
-        scimAuthenticationType
       }
     }
   }
@@ -204,8 +136,7 @@ test('disconnecting one identity provider leaves its domains and its sibling int
   expect(res.data.disconnectSAML.saml).toEqual({
     id: subsidiarySlug,
     domains: [subsidiaryDomain],
-    metadataURL: null,
-    scimAuthenticationType: null
+    metadataURL: null
   })
 
   const rows = await pg
@@ -286,241 +217,6 @@ test('downgrading to Starter disconnects every identity provider and revokes its
     {metadata: null, metadataURL: null, scimAuthenticationType: null, scimBearerToken: null},
     {metadata: null, metadataURL: null, scimAuthenticationType: null, scimBearerToken: null}
   ])
-})
-
-const scimRequest = (token: string, path: string, init: RequestInit = {}) =>
-  fetch(`${PROTOCOL}://${HOST}/scim${path}`, {
-    ...init,
-    headers: {Authorization: `Bearer ${token}`, 'Content-Type': 'application/scim+json'}
-  })
-
-const enableSCIM = async (samlId: string, cookie: string) => {
-  const res = await sendPublic({
-    query: UPDATE_SCIM,
-    variables: {samlId, authenticationType: 'bearerToken'},
-    cookie
-  })
-  return res.data.updateSCIM.scimBearerToken as string
-}
-
-const provisionUser = async (token: string, email: string) => {
-  const created = await scimRequest(token, '/Users', {
-    method: 'POST',
-    body: JSON.stringify({
-      schemas: ['urn:ietf:params:scim:schemas:core:2.0:User'],
-      userName: email,
-      emails: [{value: email, primary: true}],
-      active: true
-    })
-  })
-  expect(created.status).toBe(201)
-  const {id} = await created.json()
-  return id as string
-}
-
-const listUsersByUserName = async (token: string, userName: string) => {
-  const res = await scimRequest(
-    token,
-    `/Users?filter=${encodeURIComponent(`userName eq "${userName}"`)}`
-  )
-  return res.json()
-}
-
-test("an identity provider's SCIM client cannot see or remove a sibling's people", async () => {
-  const {cookie, parentSlug, subsidiarySlug, subsidiaryDomain} = await setupOrgWithTwoIdPs()
-  const parentToken = await enableSCIM(parentSlug, cookie)
-  const subsidiaryToken = await enableSCIM(subsidiarySlug, cookie)
-
-  const email = getTestEmail(subsidiaryDomain)
-  const userId = await provisionUser(subsidiaryToken, email)
-
-  expect((await scimRequest(parentToken, `/Users/${userId}`)).status).toBe(404)
-  expect((await listUsersByUserName(parentToken, email)).totalResults).toBe(0)
-  expect((await scimRequest(parentToken, `/Users/${userId}`, {method: 'DELETE'})).status).toBe(404)
-  expect((await scimRequest(subsidiaryToken, `/Users/${userId}`)).status).toBe(200)
-  expect((await listUsersByUserName(subsidiaryToken, email)).totalResults).toBe(1)
-})
-
-test('an identity provider keeps managing a user it provisioned at a sibling domain', async () => {
-  const {cookie, parentSlug, subsidiarySlug, subsidiaryDomain} = await setupOrgWithTwoIdPs()
-  const parentToken = await enableSCIM(parentSlug, cookie)
-  await enableSCIM(subsidiarySlug, cookie)
-
-  const email = getTestEmail(subsidiaryDomain)
-  const userId = await provisionUser(parentToken, email)
-
-  expect((await scimRequest(parentToken, `/Users/${userId}`)).status).toBe(200)
-  expect((await listUsersByUserName(parentToken, email)).totalResults).toBe(1)
-})
-
-test("an identity provider's SCIM client still sees org members no identity provider owns", async () => {
-  const {cookie, adminId, parentSlug, subsidiarySlug} = await setupOrgWithTwoIdPs(getTestDomain())
-  const parentToken = await enableSCIM(parentSlug, cookie)
-  await enableSCIM(subsidiarySlug, cookie)
-
-  expect((await scimRequest(parentToken, `/Users/${adminId}`)).status).toBe(200)
-  const listed = await (await scimRequest(parentToken, '/Users')).json()
-  expect(listed.Resources.map(({id}: {id: string}) => id)).toEqual([adminId])
-})
-
-const GROUP_SCHEMA = 'urn:ietf:params:scim:schemas:core:2.0:Group'
-
-test("an identity provider's SCIM client cannot see or remove a sibling's people through Groups", async () => {
-  const {cookie, parentSlug, parentDomain, subsidiarySlug, subsidiaryDomain} =
-    await setupOrgWithTwoIdPs()
-  const parentToken = await enableSCIM(parentSlug, cookie)
-  const subsidiaryToken = await enableSCIM(subsidiarySlug, cookie)
-  const parentUserId = await provisionUser(parentToken, getTestEmail(parentDomain))
-  const subsidiaryUserId = await provisionUser(subsidiaryToken, getTestEmail(subsidiaryDomain))
-
-  const displayName = `Shared ${subsidiarySlug}`
-  const created = await scimRequest(subsidiaryToken, '/Groups', {
-    method: 'POST',
-    body: JSON.stringify({
-      schemas: [GROUP_SCHEMA],
-      displayName,
-      members: [{value: subsidiaryUserId}]
-    })
-  })
-  expect(created.status).toBe(201)
-  const {id: teamId} = await created.json()
-
-  const replaced = await scimRequest(parentToken, `/Groups/${teamId}`, {
-    method: 'PUT',
-    body: JSON.stringify({
-      schemas: [GROUP_SCHEMA],
-      displayName,
-      members: [{value: parentUserId}]
-    })
-  })
-  expect(replaced.status).toBe(200)
-  const memberIds = async (token: string) => {
-    const group = await (await scimRequest(token, `/Groups/${teamId}`)).json()
-    return group.members.map(({value}: {value: string}) => value)
-  }
-  expect(await memberIds(parentToken)).toEqual([parentUserId])
-  expect(await memberIds(subsidiaryToken)).toEqual([subsidiaryUserId])
-})
-
-const teamMemberIds = async (teamId: string) => {
-  const teamMembers = await getKysely()
-    .selectFrom('TeamMember')
-    .select('userId')
-    .where('teamId', '=', teamId)
-    .where('isNotRemoved', '=', true)
-    .execute()
-  return teamMembers.map(({userId}) => userId).sort()
-}
-
-const setupSiblingGroup = async () => {
-  const idps = await setupOrgWithTwoIdPs()
-  const {cookie, parentSlug, parentDomain, subsidiarySlug, subsidiaryDomain} = idps
-  const parentToken = await enableSCIM(parentSlug, cookie)
-  const subsidiaryToken = await enableSCIM(subsidiarySlug, cookie)
-  const parentUserId = await provisionUser(parentToken, getTestEmail(parentDomain))
-  const subsidiaryUserId = await provisionUser(subsidiaryToken, getTestEmail(subsidiaryDomain))
-  const displayName = `Shared ${subsidiarySlug}`
-  const created = await scimRequest(subsidiaryToken, '/Groups', {
-    method: 'POST',
-    body: JSON.stringify({
-      schemas: [GROUP_SCHEMA],
-      displayName,
-      members: [{value: subsidiaryUserId}]
-    })
-  })
-  expect(created.status).toBe(201)
-  const {id: teamId} = await created.json()
-  return {
-    ...idps,
-    parentToken,
-    subsidiaryToken,
-    parentUserId,
-    subsidiaryUserId,
-    displayName,
-    teamId
-  }
-}
-
-test("a Group PATCH from one identity provider keeps a sibling's people on the team", async () => {
-  const {parentToken, parentUserId, subsidiaryUserId, teamId} = await setupSiblingGroup()
-  const patched = await scimRequest(parentToken, `/Groups/${teamId}`, {
-    method: 'PATCH',
-    body: JSON.stringify({
-      schemas: ['urn:ietf:params:scim:api:messages:2.0:PatchOp'],
-      Operations: [{op: 'add', path: 'members', value: [{value: parentUserId}]}]
-    })
-  })
-  expect(patched.status).toBeLessThan(300)
-  expect(await teamMemberIds(teamId)).toEqual([parentUserId, subsidiaryUserId].sort())
-})
-
-test("an identity provider's SCIM client cannot add a sibling's people to a Group", async () => {
-  const {parentToken, parentUserId, subsidiaryUserId, subsidiarySlug} = await setupSiblingGroup()
-  const displayName = `Parent ${subsidiarySlug}`
-  const created = await scimRequest(parentToken, '/Groups', {
-    method: 'POST',
-    body: JSON.stringify({
-      schemas: [GROUP_SCHEMA],
-      displayName,
-      members: [{value: subsidiaryUserId}, {value: parentUserId}]
-    })
-  })
-  expect(created.status).toBe(201)
-  const {id: parentTeamId} = await created.json()
-  expect(await teamMemberIds(parentTeamId)).toEqual([parentUserId])
-
-  const replaced = await scimRequest(parentToken, `/Groups/${parentTeamId}`, {
-    method: 'PUT',
-    body: JSON.stringify({
-      schemas: [GROUP_SCHEMA],
-      displayName,
-      members: [{value: parentUserId}, {value: subsidiaryUserId}]
-    })
-  })
-  expect(replaced.status).toBe(200)
-  expect(await teamMemberIds(parentTeamId)).toEqual([parentUserId])
-})
-
-test("a SCIM client cannot pull another organization's user into a Group", async () => {
-  const {parentToken, parentUserId, teamId, displayName} = await setupSiblingGroup()
-  const {userId: outsiderId} = await createOrgAdmin(getTestEmail(getTestDomain()))
-  const before = await teamMemberIds(teamId)
-  const replaced = await scimRequest(parentToken, `/Groups/${teamId}`, {
-    method: 'PUT',
-    body: JSON.stringify({
-      schemas: [GROUP_SCHEMA],
-      displayName,
-      members: [{value: parentUserId}, {value: outsiderId}]
-    })
-  })
-  expect(replaced.status).toBe(200)
-  expect(await teamMemberIds(teamId)).toEqual([...before, parentUserId].sort())
-})
-
-test("a sibling's SSO-only users are hidden even though SCIM never provisioned them", async () => {
-  const {cookie, adminId, parentSlug, subsidiarySlug} = await setupOrgWithTwoIdPs()
-  const parentToken = await enableSCIM(parentSlug, cookie)
-  const subsidiaryToken = await enableSCIM(subsidiarySlug, cookie)
-  expect((await scimRequest(parentToken, `/Users/${adminId}`)).status).toBe(200)
-  expect((await scimRequest(subsidiaryToken, `/Users/${adminId}`)).status).toBe(404)
-  const listed = await (await scimRequest(subsidiaryToken, '/Users')).json()
-  expect(listed.totalResults).toBe(0)
-})
-
-test('disconnecting an identity provider revokes the SCIM token it already issued', async () => {
-  const {cookie, parentSlug, subsidiarySlug} = await setupOrgWithTwoIdPs()
-  const parentToken = await enableSCIM(parentSlug, cookie)
-  const subsidiaryToken = await enableSCIM(subsidiarySlug, cookie)
-  expect((await scimRequest(subsidiaryToken, '/Users')).status).toBe(200)
-
-  const res = await sendPublic({
-    query: DISCONNECT_SAML,
-    variables: {samlId: subsidiarySlug},
-    cookie
-  })
-  expect(res.errors).toBeUndefined()
-  expect((await scimRequest(subsidiaryToken, '/Users')).status).toBe(401)
-  expect((await scimRequest(parentToken, '/Users')).status).toBe(200)
 })
 
 test('an orphan identity provider cannot be disconnected', async () => {

@@ -73,9 +73,8 @@ const OrgAuthenticationDisconnectIdP = (props: Props) => {
           <DialogTitle>Disconnect {samlId}?</DialogTitle>
           <DialogDescription>
             People with {domains.map((domain) => `@${domain}`).join(' or ')} email addresses will no
-            longer be able to sign in with SSO, and SCIM provisioning for this provider will stop.
-            Their Retrofabrik accounts and data stay intact; they’ll sign in with email instead.
-            Email domains stay reserved for your organization.
+            longer be able to sign in with SSO. Their Retrofabrik accounts and data stay intact;
+            they’ll sign in with email instead. Email domains stay reserved for your organization.
           </DialogDescription>
           <DialogActions>
             <Button variant='outline' size='md' onClick={close}>

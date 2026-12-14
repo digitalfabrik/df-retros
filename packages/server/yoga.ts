@@ -207,7 +207,6 @@ export const yoga = createYoga<ServerContext, UserContext>({
         'updatePageAccess',
         'updatePersonalAccessToken',
         'updateSAML',
-        'updateSCIM',
         'updateUserProfile',
         'uploadIdPMetadata',
         'uploadOrgImage',

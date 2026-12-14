@@ -72,7 +72,6 @@ export const devServer: DevServerConfiguration = {
       'assets',
       // important terminating / so saml-redirect doesn't get targeted, too
       'saml/',
-      'scim',
       'oauth',
       'zoom',
       'client-errors',
