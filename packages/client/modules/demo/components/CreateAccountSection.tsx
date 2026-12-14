@@ -1,6 +1,9 @@
 import type * as React from 'react'
 import {PALETTE} from '~/styles/paletteV3'
-import {ExternalLinks} from '~/types/constEnums'
+import featureGrouping from '../../../../../static/images/email/icons/feature-grouping@3x.png'
+import featureOwners from '../../../../../static/images/email/icons/feature-owners@3x.png'
+import featurePrompts from '../../../../../static/images/email/icons/feature-prompts@3x.png'
+import featureSummary from '../../../../../static/images/email/icons/feature-summary@3x.png'
 import {useIsAuthenticated} from '../../../components/IsAuthenticatedProvider'
 import EmailBorderBottom from '../../email/components/SummaryEmail/MeetingSummaryEmail/EmailBorderBottom'
 import {emailFontFamily, emailPrimaryButtonStyle, emailTableBase} from '../../email/styles'
@@ -66,14 +69,13 @@ const buttonCellStyle = {
 } as React.CSSProperties
 
 const features = [
-  {icon: 'feature-prompts@3x.png', copy: 'Custom retrospective formats'},
-  {icon: 'feature-grouping@3x.png', copy: 'Realtime group participation'},
-  {icon: 'feature-summary@3x.png', copy: 'Detailed meeting summary email'},
-  {icon: 'feature-owners@3x.png', copy: 'Takeaway tasks with owners'}
+  {icon: featurePrompts, copy: 'Custom retrospective formats'},
+  {icon: featureGrouping, copy: 'Realtime group participation'},
+  {icon: featureSummary, copy: 'Detailed meeting summary email'},
+  {icon: featureOwners, copy: 'Takeaway tasks with owners'}
 ]
 
-const makeFeatureRow = (featureIconFile: string, featureCopy: string, idx: number) => {
-  const src = `${ExternalLinks.EMAIL_CDN}${featureIconFile}`
+const makeFeatureRow = (src: string, featureCopy: string, idx: number) => {
   return (
     <tr key={`feature${idx}`}>
       <td style={featureIconCellStyle} width={iconSize}>

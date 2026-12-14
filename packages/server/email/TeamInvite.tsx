@@ -22,6 +22,8 @@ import {ExternalLinks} from 'parabol-client/types/constEnums'
 import type {CorsOptions} from 'parabol-client/types/cors'
 import makeAppURL from 'parabol-client/utils/makeAppURL'
 import {MeetingTypeToReadable} from 'parabol-client/utils/meetings/lookups'
+import headerBranding from '../../../static/images/email/email-header-branding/email-header-branding-color@3x.png'
+import retroVideoStill from '../../../static/images/email/graphics/retro-video-still.png'
 
 const contentMaxWidth = 480
 
@@ -164,7 +166,7 @@ const TeamInvite = (props: TeamInviteProps) => {
                   <Img
                     alt='Retrofabrik Logo'
                     height={42}
-                    src={`${ExternalLinks.EMAIL_CDN}email-header-branding-color@3x.png`}
+                    src={headerBranding}
                     width={204}
                     {...corsOptions}
                   />
@@ -209,12 +211,7 @@ const TeamInvite = (props: TeamInviteProps) => {
                 style={videoLinkStyle}
                 title='Retro 101'
               >
-                <Img
-                  alt=''
-                  src={`${ExternalLinks.EMAIL_CDN}online-retro-meeting-vid.png`}
-                  style={videoGraphicStyle}
-                  {...corsOptions}
-                />
+                <Img alt='' src={retroVideoStill} style={videoGraphicStyle} {...corsOptions} />
               </a>
               <Text style={emailCopyStyle}>
                 {'Learn more about Retrofabrik meetings:'}

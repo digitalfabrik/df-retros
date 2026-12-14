@@ -2,6 +2,7 @@ module.exports = {
   testEnvironment: 'node',
   transform: {
     '\\.(gql|graphql)$': './__tests__/jest-transform-graphql-shim.js',
+    '\\.(png|jpe?g|gif|svg)$': './__tests__/jest-transform-file.js',
     '^.+\\.(t|j)sx?$': [
       '@swc/jest',
       {

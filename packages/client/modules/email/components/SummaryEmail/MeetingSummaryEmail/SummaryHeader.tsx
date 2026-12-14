@@ -5,7 +5,7 @@ import {FONT_FAMILY} from 'parabol-client/styles/typographyV2'
 import makeDateString from 'parabol-client/utils/makeDateString'
 import type * as React from 'react'
 import {useFragment} from 'react-relay'
-import {ExternalLinks} from '../../../../../types/constEnums'
+import logoMark from '../../../../../../../static/images/brand/mark-color@3x.png'
 import type {CorsOptions} from '../../../../../types/cors'
 
 const meetingSummaryLabel: React.CSSProperties = {
@@ -77,13 +77,7 @@ const SummaryHeader = (props: Props) => {
       <tbody>
         <tr>
           <td align='center' style={{paddingTop: 16}}>
-            <img
-              alt='Retrofabrik Logo'
-              src={`${ExternalLinks.EMAIL_CDN}mark-color@3x.png`}
-              height='32'
-              width='34'
-              {...corsOptions}
-            />
+            <img alt='Retrofabrik Logo' src={logoMark} height='32' width='34' {...corsOptions} />
           </td>
         </tr>
         <tr>
