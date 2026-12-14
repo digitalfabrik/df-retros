@@ -1,23 +1,13 @@
 import graphql from 'babel-plugin-relay/macro'
 import {useEffect, useRef, useState} from 'react'
 import {useLazyLoadQuery} from 'react-relay'
-import coffeeLofi from '../../../static/sounds/coffee-lofi.mp3'
-import lofiAmbient from '../../../static/sounds/lofi-ambient.mp3'
-import lofiHipHopNight from '../../../static/sounds/lofi-hip-hop-night.mp3'
-import quietLofi from '../../../static/sounds/quiet-lofi.mp3'
-import tokyoLofi from '../../../static/sounds/tokyo-lofi.mp3'
 import type {useMeetingMusicSyncQuery} from '../__generated__/useMeetingMusicSyncQuery.graphql'
 import SetMeetingMusicMutation from '../mutations/SetMeetingMusicMutation'
 import useAtmosphere from './useAtmosphere'
 import useMutationProps from './useMutationProps'
 
-export const availableTracks = [
-  {name: 'Lo-fi Hip Hop Night', src: lofiHipHopNight},
-  {name: 'Lo-fi Coffee', src: coffeeLofi},
-  {name: 'Lo-fi Quiet', src: quietLofi},
-  {name: 'Lo-fi Tokyo', src: tokyoLofi},
-  {name: 'Lo-fi Ambient', src: lofiAmbient}
-]
+// The tracks Parabol shipped had no known source or license. Add properly licensed ones (e.g. CC0) here to bring the music button back
+export const availableTracks: {name: string; src: string}[] = []
 
 const useMeetingMusicSync = (meetingId: string) => {
   const atmosphere = useAtmosphere()
@@ -89,14 +79,17 @@ const useMeetingMusicSync = (meetingId: string) => {
       audioRef.current.loop = true
       audioRef.current.muted = true
 
-      audioRef.current.src = quietLofi
-      audioRef.current.load()
-      audioRef.current
-        .play()
-        .then(() => {
-          audioRef.current?.pause()
-        })
-        .catch(() => {})
+      const [primingTrack] = availableTracks
+      if (primingTrack) {
+        audioRef.current.src = primingTrack.src
+        audioRef.current.load()
+        audioRef.current
+          .play()
+          .then(() => {
+            audioRef.current?.pause()
+          })
+          .catch(() => {})
+      }
 
       audioRef.current.addEventListener('play', () => {
         if (pendingPlay.current && audioRef.current) {
