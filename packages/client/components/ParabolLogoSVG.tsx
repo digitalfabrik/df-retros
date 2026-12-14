@@ -18,7 +18,7 @@ const ParabolLogoSVG = memo(() => {
           d='M16.24 4.84 L9.61 2.58 L12.21 10.57 Z'
         />
       </g>
-      <path fill='#FD6157' d='M10 23 V16 L14 13 V16 L18 13 V16 L22 13 V23 Z' />
+      <path fill='#B2C730' d='M10 23 V16 L14 13 V16 L18 13 V16 L22 13 V23 Z' />
     </svg>
   )
 })
