@@ -121,11 +121,14 @@ test('Updating a removed provider is refused and leaves it untouched', async () 
 
   const res = await updateProvider(providerId, cookie)
   expect(res).toEqual({
-    data: {
-      updateIntegrationProvider: {
-        error: {message: 'Invalid provider ID'}
-      }
-    }
+    data: null,
+    errors: [
+      expect.objectContaining({
+        message: 'Invalid provider ID',
+        extensions: expect.objectContaining({code: 'BAD_USER_INPUT'}),
+        path: ['updateIntegrationProvider']
+      })
+    ]
   })
   expect(await selectProvider(providerId)).toEqual({
     clientId: 'original-client',
