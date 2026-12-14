@@ -34,7 +34,8 @@ class OpenAIServerManager {
     }
     this.openAIApi = new OpenAI({
       apiKey: process.env.OPEN_AI_API_KEY,
-      organization: process.env.OPEN_AI_ORG_ID
+      organization: process.env.OPEN_AI_ORG_ID,
+      baseURL: process.env.OPEN_AI_BASE_URL || undefined
     })
   }
 

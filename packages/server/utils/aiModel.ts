@@ -1,5 +1,6 @@
 /**
  * The one model every OpenAI call in the app uses, so swapping it is a single edit.
+ * OPEN_AI_MODEL overrides it, e.g. for a model served by Ollama behind OPEN_AI_BASE_URL.
  *
  * It is a reasoning model: it rejects `temperature`, `top_p`, `frequency_penalty`, and
  * `presence_penalty`, and it spends hidden reasoning tokens against `max_completion_tokens`
@@ -11,4 +12,4 @@
  * Effort is the cost knob too, since AIRequest.tokenCost bills reasoning tokens against the
  * caller's 500k monthly quota.
  */
-export const AI_MODEL = 'gpt-6-luna'
+export const AI_MODEL = process.env.OPEN_AI_MODEL || 'gpt-6-luna'
