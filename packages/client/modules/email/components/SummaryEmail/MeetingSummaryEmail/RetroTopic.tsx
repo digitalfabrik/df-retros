@@ -4,9 +4,10 @@ import {PALETTE} from 'parabol-client/styles/paletteV3'
 import {FONT_FAMILY, ICON_SIZE} from 'parabol-client/styles/typographyV2'
 import plural from 'parabol-client/utils/plural'
 import {useFragment} from 'react-relay'
+import thumbUpIcon3x from '../../../../../../../static/images/icons/thumb_up_18@3x.png'
+import thumbUpIcon from '../../../../../../../static/images/icons/thumb_up_18.svg'
 import type {RetroTopic_meeting$key} from '../../../../../__generated__/RetroTopic_meeting.graphql'
 import type {RetroTopic_stage$key} from '../../../../../__generated__/RetroTopic_stage.graphql'
-import {ExternalLinks} from '../../../../../types/constEnums'
 import {APP_CORS_OPTIONS, EMAIL_CORS_OPTIONS} from '../../../../../types/cors'
 import AnchorIfEmail from './AnchorIfEmail'
 import EmailReflectionCard from './EmailReflectionCard'
@@ -96,8 +97,7 @@ const RetroTopic = (props: Props) => {
   const {commentCount} = discussion
   const {reflections, title, voteCount} = reflectionGroup
   const imageSource = isEmail ? 'static' : 'local'
-  const icon = imageSource === 'local' ? 'thumb_up_18.svg' : 'thumb_up_18@3x.png'
-  const src = `${ExternalLinks.EMAIL_CDN}${icon}`
+  const src = imageSource === 'local' ? thumbUpIcon : thumbUpIcon3x
   const grid = useEmailItemGrid(reflections, 3)
   const commentLinkLabel =
     commentCount === 0

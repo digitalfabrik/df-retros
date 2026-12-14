@@ -1,4 +1,4 @@
-import {ExternalLinks} from '../types/constEnums'
+import cloudDownloadIcon from '../../../static/images/email/icons/cloud_download.png'
 import type {CorsOptions} from '../types/cors'
 import PlainButton from './PlainButton/PlainButton'
 
@@ -16,7 +16,7 @@ const ExportToCSVButton = (props: Props) => {
       <img
         className='pr-2 [filter:sepia(100%)_hue-rotate(195deg)_saturate(1500%)]'
         alt={label}
-        src={`${ExternalLinks.EMAIL_CDN}cloud_download.png`}
+        src={cloudDownloadIcon}
         {...corsOptions}
       />
       <div className='font-semibold text-[14px] text-sky-400'>{label}</div>

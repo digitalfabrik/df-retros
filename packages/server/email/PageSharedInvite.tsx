@@ -7,8 +7,8 @@ import {Img} from '@react-email/img'
 import {Preview} from '@react-email/preview'
 import {Section} from '@react-email/section'
 import {Text} from '@react-email/text'
-
-import {ExternalLinks} from 'parabol-client/types/constEnums'
+import headerBranding from '../../../static/images/email/email-header-branding/email-header-branding-color.png'
+import pagesSharingIcon from '../../../static/images/email/icons/pages-sharing.png'
 import {emailCopyStyle, emailLinkStyle, emailTableBase} from '../../client/modules/email/styles'
 import {PALETTE} from '../../client/styles/paletteV3'
 import {EMAIL_CORS_OPTIONS} from '../../client/types/cors'
@@ -86,7 +86,7 @@ const Brand = () => {
   return (
     <Section style={{marginTop: '32px'}}>
       <Img
-        src={`${ExternalLinks.EMAIL_CDN}email-header-branding-color.png`}
+        src={headerBranding}
         alt='Retrofabrik'
         style={{marginBottom: '8px'}}
         {...EMAIL_CORS_OPTIONS}
@@ -203,7 +203,7 @@ const PageSharedInvite = (props: PageSharedInviteProps) => {
                           height='24px'
                           alt=''
                           style={imageStyle}
-                          src={`${ExternalLinks.EMAIL_CDN}pages-sharing.png`}
+                          src={pagesSharingIcon}
                           {...EMAIL_CORS_OPTIONS}
                         />
                       </td>

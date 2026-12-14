@@ -6,8 +6,9 @@ import {PALETTE} from 'parabol-client/styles/paletteV3'
 import {useEffect} from 'react'
 import useAtmosphere from '~/hooks/useAtmosphere'
 import useMutationProps from '~/hooks/useMutationProps'
+import cloudDownloadIcon from '../../../../../../static/images/email/icons/cloud_download.png'
 import {serverTipTapExtensions} from '../../../../shared/tiptap/serverTipTapExtensions'
-import {ExternalLinks, PokerCards} from '../../../../types/constEnums'
+import {PokerCards} from '../../../../types/constEnums'
 import type {CorsOptions} from '../../../../types/cors'
 import AnchorIfEmail from './MeetingSummaryEmail/AnchorIfEmail'
 import type {MeetingSummaryReferrer} from './MeetingSummaryEmail/MeetingSummaryEmail'
@@ -416,12 +417,7 @@ const ExportToCSV = (props: Props) => {
     <tr className='print:hidden'>
       <td align='center' style={iconLinkLabel} width='100%'>
         <AnchorIfEmail isEmail={referrer === 'email'} href={emailCSVUrl} title={label}>
-          <img
-            alt={label}
-            src={`${ExternalLinks.EMAIL_CDN}cloud_download.png`}
-            style={imageStyle}
-            {...corsOptions}
-          />
+          <img alt={label} src={cloudDownloadIcon} style={imageStyle} {...corsOptions} />
           <span style={labelStyle}>{label}</span>
         </AnchorIfEmail>
       </td>

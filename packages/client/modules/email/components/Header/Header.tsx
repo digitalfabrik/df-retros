@@ -1,4 +1,4 @@
-import {ExternalLinks} from '../../../../types/constEnums'
+import headerBranding from '../../../../../../static/images/email/email-header-branding/email-header-branding-color@3x.png'
 import type {CorsOptions} from '../../../../types/cors'
 import makeAppURL from '../../../../utils/makeAppURL'
 import {emailTableBase} from '../../styles'
@@ -36,7 +36,7 @@ const Header = (props: Props) => {
               <img
                 alt='Retrofabrik Logo'
                 height={42}
-                src={`${ExternalLinks.EMAIL_CDN}email-header-branding-color@3x.png`}
+                src={headerBranding}
                 style={imageStyle}
                 width={204}
                 {...corsOptions}

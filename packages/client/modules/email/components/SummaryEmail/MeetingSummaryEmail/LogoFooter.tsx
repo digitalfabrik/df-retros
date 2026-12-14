@@ -1,6 +1,6 @@
 import {PALETTE} from 'parabol-client/styles/paletteV3'
 import {FONT_FAMILY} from 'parabol-client/styles/typographyV2'
-import {ExternalLinks} from '../../../../../types/constEnums'
+import logoMark from '../../../../../../../static/images/brand/mark-color@3x.png'
 import type {CorsOptions} from '../../../../../types/cors'
 import makeAppURL from '../../../../../utils/makeAppURL'
 
@@ -40,12 +40,7 @@ const LogoFooter = (props: Props) => {
     <>
       <tr>
         <td align='center' style={logoStyle}>
-          <img
-            src={`${ExternalLinks.EMAIL_CDN}mark-color@3x.png`}
-            height='32'
-            width='34'
-            {...corsOptions}
-          />
+          <img src={logoMark} height='32' width='34' {...corsOptions} />
         </td>
       </tr>
       <tr>
