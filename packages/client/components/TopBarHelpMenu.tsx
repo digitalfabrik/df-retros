@@ -24,7 +24,7 @@ const TopBarHelpMenu = (props: Props) => {
   }
   const gotoVersion = () => {
     window.open(
-      `https://github.com/ParabolInc/parabol/releases/tag/v${__APP_VERSION__}`,
+      `https://github.com/digitalfabrik/retrofabrik/releases/tag/v${__APP_VERSION__}`,
       '_blank',
       'noreferrer'
     )

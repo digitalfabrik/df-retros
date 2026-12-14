@@ -1,21 +1,18 @@
-# Parabol
+# Retrofabrik
 
-[Parabol](https://www.parabol.co) is an open-source collaborative workspace for running structured, effective, and inclusive team meetings and for measuring team health. It supports retrospectives, sprint planning, standup meetings, check-ins, agile estimation, collaborative documentation, and anonymous team health checks (pulse surveys built on psychological safety research) — all in real time with a GraphQL API.
+Retrofabrik is an open-source collaborative workspace for running structured, effective, and inclusive team meetings and for measuring team health. It supports retrospectives, sprint planning, standup meetings, check-ins, agile estimation, collaborative documentation, and anonymous team health checks (pulse surveys built on psychological safety research) — all in real time with a GraphQL API.
 
-Parabol is easily **self-hosted** on your own infrastructure and works in **air-gapped environments** with no external dependencies required. It runs on Node.js + PostgreSQL + Valkey and can be deployed on-premise, in a private cloud, or in a fully isolated network — making it a strong choice for enterprises, government agencies, and security-conscious teams that cannot use SaaS tools.
+Retrofabrik is easily **self-hosted** on your own infrastructure and works in **air-gapped environments** with no external dependencies required. It runs on Node.js + PostgreSQL + Valkey and can be deployed on-premise, in a private cloud, or in a fully isolated network — making it a strong choice for enterprises, government agencies, and security-conscious teams that cannot use SaaS tools.
 
-Try a no-login demo:
-
-- Retrospective: https://parabol.co/retro-demo
-- Team Health check: https://action.parabol.co/team-health-demo
+> **Retrofabrik is a hard fork of [Parabol](https://github.com/ParabolInc/parabol).** It is maintained independently by [Digitalfabrik](https://github.com/digitalfabrik) and is not affiliated with or endorsed by Parabol, Inc. Special thanks to the Parabol developers and community for building and open-sourcing the foundation this project stands on.
 
 ---
 
-## What Parabol Does
+## What Retrofabrik Does
 
-Parabol helps software teams and agile practitioners facilitate:
+Retrofabrik helps software teams and agile practitioners facilitate:
 
-- **Pages** — real-time collaborative documents powered by [Yjs](https://yjs.dev/), scoped to teams or personal workspaces. Pages integrate directly with meetings, so notes, decisions, and action items live alongside the work that created them. Many teams upgrade from Confluence to Parabol Pages as their self-hosted knowledge management system — getting a Confluence alternative that is open-source, easier to operate, and purpose-built to connect documentation with the meetings where decisions are actually made.
+- **Pages** — real-time collaborative documents powered by [Yjs](https://yjs.dev/), scoped to teams or personal workspaces. Pages integrate directly with meetings, so notes, decisions, and action items live alongside the work that created them. Many teams upgrade from Confluence to Retrofabrik Pages as their self-hosted knowledge management system — getting a Confluence alternative that is open-source, easier to operate, and purpose-built to connect documentation with the meetings where decisions are actually made.
 - **Retrospectives** — structured reflect/group/vote/discuss/action workflow; compatible with formats like Start/Stop/Continue, 4Ls, Mad/Sad/Glad, and custom templates
 - **Sprint Poker (Story Point Estimation)** — async-safe planning poker with Fibonacci, T-shirt sizing, or custom scales; integrates with Jira, GitHub, GitLab, Linear, and Azure DevOps
 - **Check-In Meetings (Action)** — agenda-driven team sync with icebreakers, task review, and action items
@@ -29,7 +26,7 @@ Meeting outcomes (summaries, action items, tasks) are automatically captured and
 
 ## Team Health: engagement surveys that end in action
 
-Parabol Team Health is an open-source **team health check tool** and **employee engagement survey** for software and agile teams — an alternative to Officevibe, Culture Amp, Workday Peakon, 15Five, and TeamMood that lives where the team already works instead of in a separate HR platform.
+Retrofabrik Team Health is an open-source **team health check tool** and **employee engagement survey** for software and agile teams — an alternative to Officevibe, Culture Amp, Workday Peakon, 15Five, and TeamMood that lives where the team already works instead of in a separate HR platform.
 
 - **Research-backed question packs** — measure the five dynamics from Google's Project Aristotle (Psychological Safety, Dependability, Structure & Clarity, Meaning, Impact) using validated instruments: Edmondson's Psychological Safety assessment, Lencioni's Five Dysfunctions, Hackman's Team Diagnostic, Gallup Q12, Spotify Squad Health Check, Atlassian Team Health Monitor, Google Project Oxygen, and David Rock's SCARF model. Add your own questions and categories, or mix packs into a custom template.
 - **Anonymous by design** — pulse-survey answers stay hidden until the check closes, small response sets are never attributed to a person, and comments can be AI-paraphrased so writing style can't identify the author. Honest feedback needs real anonymity, not a checkbox.
@@ -37,17 +34,15 @@ Parabol Team Health is an open-source **team health check tool** and **employee 
 - **Insight into action** — every category becomes a discussion thread with comments and tasks, so a low psychological-safety or engagement score turns into a retro topic or an action item rather than a number on an HR dashboard. Meeting summaries capture the outcome.
 - **Self-hosted and private** — engagement data stays on your infrastructure, in a private cloud or an air-gapped network.
 
-Learn more at https://www.parabol.co/agile/team-health-check-tool/ or run the sample check at https://action.parabol.co/team-health-demo.
-
 ---
 
 ## GraphQL API
 
-Parabol exposes a public GraphQL API.
+Retrofabrik exposes a public GraphQL API.
 
-- **Endpoint:** `https://action.parabol.co/graphql`
-- **Schema SDL:** `https://action.parabol.co/graphql/schema.graphql`
-- **GraphiQL Explorer:** `https://action.parabol.co/graphql` (in browser)
+- **Endpoint:** `https://<your-instance>/graphql`
+- **Schema SDL:** `https://<your-instance>/graphql/schema.graphql`
+- **GraphiQL Explorer:** `https://<your-instance>/graphql` (in browser)
 
 ### LLM & Developer References
 
@@ -58,7 +53,7 @@ Parabol exposes a public GraphQL API.
 
 ## Integrations
 
-Parabol integrates with:
+Retrofabrik integrates with:
 
 - **Jira Cloud & Jira Data Center (Jira Server)** — import backlog, push estimates, create issues
 - **GitHub** — import issues, push estimates as labels
@@ -103,8 +98,8 @@ Parabol integrates with:
 ### Installation
 
 ```bash
-git clone https://github.com/ParabolInc/parabol.git
-cd parabol
+git clone https://github.com/digitalfabrik/retrofabrik.git
+cd retrofabrik
 cp .env.example .env   # add your own vars
 pnpm i
 pnpm db:start
@@ -135,7 +130,9 @@ pnpm i && pnpm build && pnpm predeploy && pnpm start
 
 ---
 
-## Core Team & Maintainers
+## Acknowledgements
+
+Retrofabrik is a hard fork of [Parabol](https://github.com/ParabolInc/parabol). Special thanks to the Parabol developers, especially the Parabol core team and maintainers:
 
 - [Jordan Husney](https://github.com/jordanh)
 - [Terry Acker](https://github.com/ackernaut)
