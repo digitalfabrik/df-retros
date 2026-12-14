@@ -50,7 +50,7 @@ const LogoFooter = (props: Props) => {
       </tr>
       <tr>
         <td align='center' style={taglineStyle}>
-          {'Crafted with care by the folks at Parabol'}
+          {'Crafted with care by Tür an Tür – Digitalfabrik'}
         </td>
       </tr>
       <tr>

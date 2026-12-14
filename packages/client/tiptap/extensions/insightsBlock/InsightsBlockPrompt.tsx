@@ -64,7 +64,7 @@ export const InsightsBlockPrompt = (props: Props) => {
                   const {id, lastUsedAt, content, title, isUserDefined} = prompt
                   const subtitle = isUserDefined
                     ? dayjs(lastUsedAt).format('ddd MMM D')
-                    : 'Provided by Parabol'
+                    : 'Provided by Retrofabrik'
                   return (
                     <MenuItem
                       key={id}

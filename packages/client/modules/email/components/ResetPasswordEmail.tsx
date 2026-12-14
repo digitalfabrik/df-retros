@@ -31,8 +31,8 @@ const ResetPasswordEmail = (props: ResetPasswordEmailProps) => {
           <br />
           {emailProductTeamSignature}
           <br />
-          <a href='mailto:love@parabol.co' style={emailLinkStyle} title='love@parabol.co'>
-            {'love@parabol.co'}
+          <a href='mailto:tech@tuerantuer.org' style={emailLinkStyle} title='tech@tuerantuer.org'>
+            {'tech@tuerantuer.org'}
           </a>
         </p>
         <EmptySpace height={8} />

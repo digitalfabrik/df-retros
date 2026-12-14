@@ -42,7 +42,7 @@ const OrgPlans = (props: Props) => {
 
   const handleAction = (action: PlanAction) => {
     if (action === 'contact') {
-      window.open('mailto:love@parabol.co', '_blank')
+      window.open('mailto:tech@tuerantuer.org', '_blank')
     } else if (action === 'upgrade') {
       handleSelectTeamPlan()
     } else if (action === 'downgrade') {

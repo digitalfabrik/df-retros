@@ -21,7 +21,7 @@ const NoLinkedTeamsModal = ({title, handleClose}: Props) => {
       handleClose={handleClose}
       handleCommit={handleLink}
     >
-      <p>There are no Parabol teams linked to this channel yet.</p>
+      <p>There are no Retrofabrik teams linked to this channel yet.</p>
     </Modal>
   )
 }

@@ -61,7 +61,7 @@ const DashTopBar = (props: Props) => {
           onClick={gotoHome}
           className='-ml-2 my-2 mr-0 cursor-pointer rounded border-none bg-transparent px-2 pt-2 pb-1 focus:shadow-[0_0_0_2px_var(--color-sky-400)] focus:outline-none'
         >
-          <img crossOrigin='' src={parabolLogo} alt='Parabol logo' />
+          <img crossOrigin='' src={parabolLogo} alt='Retrofabrik logo' />
         </button>
       </div>
       <div className='dashboard-widest:mx-auto flex h-14 w-full dashboard-widest:max-w-[1360px] flex-1 items-center justify-between'>

@@ -169,7 +169,7 @@ const inviteToTeamHelper = async (
       return refuse(
         email,
         'blockedDomain',
-        `Parabol can't send invitations to ${blockedDomain} addresses. Share the invite link instead.`
+        `Retrofabrik can't send invitations to ${blockedDomain} addresses. Share the invite link instead.`
       )
     }
     const lastInvitedAt = lastInvitedAtByEmail.get(email)
@@ -188,7 +188,7 @@ const inviteToTeamHelper = async (
       return refuse(
         email,
         'notApproved',
-        `${orgName} only accepts ${formatApprovedList(approvedDomains)} addresses. Ask your account admin or support@parabol.co to approve more.`
+        `${orgName} only accepts ${formatApprovedList(approvedDomains)} addresses. Ask your account admin or tech@tuerantuer.org to approve more.`
       )
     }
     return null

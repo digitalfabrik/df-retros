@@ -13,7 +13,7 @@ export default class GitHubOAuth2Manager extends OAuth2Manager {
     const res = await fetch(`${this.serverBaseUrl}/user`, {
       headers: {
         Authorization: `Bearer ${auth.accessToken}`,
-        'User-Agent': 'Parabol',
+        'User-Agent': 'Retrofabrik',
         Accept: 'application/vnd.github+json'
       }
     })

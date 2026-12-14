@@ -66,7 +66,7 @@ const OAuthAuthorize = (props: Props) => {
   const [createOAuthAPICode, submitting] = useCreateOAuthAPICodeMutation()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [isLeaving, setIsLeaving] = useState(false)
-  useDocumentTitle('Authorize App | Parabol', 'Authorize App')
+  useDocumentTitle('Authorize App | Retrofabrik', 'Authorize App')
   // A framed consent page could be clickjacked, so it only accepts a decision in its own window
   const isFramed = window.self !== window.top
 
@@ -81,7 +81,7 @@ const OAuthAuthorize = (props: Props) => {
             </p>
             <div className='flex justify-end pt-6'>
               <Button variant='outline' size='md' onClick={() => navigate('/meetings')}>
-                Go to Parabol
+                Go to Retrofabrik
               </Button>
             </div>
           </DialogContent>
@@ -119,7 +119,7 @@ const OAuthAuthorize = (props: Props) => {
         <DialogTitle className='wrap-anywhere'>Authorize {name}</DialogTitle>
         <DialogContent className='flex flex-col gap-4'>
           <p className='wrap-anywhere m-0'>
-            <span className='font-semibold'>{name}</span> wants to use your Parabol account,{' '}
+            <span className='font-semibold'>{name}</span> wants to use your Retrofabrik account,{' '}
             <span className='font-semibold'>{email}</span>.
           </p>
           <p className='wrap-anywhere m-0 text-fg-secondary'>

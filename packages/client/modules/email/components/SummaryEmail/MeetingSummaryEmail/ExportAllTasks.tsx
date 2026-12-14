@@ -29,7 +29,7 @@ const BUTTON_CLASSES =
   'flex items-center gap-2 rounded-full border border-solid border-slate-400 px-5 py-2 text-center font-sans text-sm font-semibold'
 
 const integrationToServiceName: Record<TaskServiceEnum, string> = {
-  PARABOL: 'Parabol',
+  PARABOL: 'Retrofabrik',
   github: Providers.GITHUB_NAME,
   jira: 'Jira',
   jiraServer: Providers.JIRA_SERVER_NAME,

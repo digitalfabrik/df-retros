@@ -50,7 +50,7 @@ const loginWithGoogle: MutationResolvers['loginWithGoogle'] = async (
   if (samlURL) {
     return userErrorResult(
       'SIGN_IN_WITH_SSO',
-      'Your organization requires you to login with SSO. Reach out to support@parabol.co for more help!'
+      'Your organization requires you to login with SSO. Reach out to tech@tuerantuer.org for more help!'
     )
   }
   if (existingUser) {

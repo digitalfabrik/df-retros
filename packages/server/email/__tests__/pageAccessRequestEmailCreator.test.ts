@@ -12,7 +12,7 @@ const props = {
 
 test('names the synced block in a block request', () => {
   const {subject, body, html} = pageAccessRequestEmailCreator({...props, isSyncedBlock: true})
-  expect(subject).toBe('Ravi Menon wants to view a synced block on Parabol')
+  expect(subject).toBe('Ravi Menon wants to view a synced block on Retrofabrik')
   expect(body).toContain(
     'Ravi Menon (ravi@example.com) wants to view the synced block Escalation path.'
   )
@@ -22,6 +22,6 @@ test('names the synced block in a block request', () => {
 
 test('keeps the page wording for a page request', () => {
   const {subject, body} = pageAccessRequestEmailCreator({...props, isSyncedBlock: false})
-  expect(subject).toBe('Ravi Menon has requested access to a Page on Parabol')
-  expect(body).toContain('has requested to view this page in Parabol: Escalation path')
+  expect(subject).toBe('Ravi Menon has requested access to a Page on Retrofabrik')
+  expect(body).toContain('has requested to view this page in Retrofabrik: Escalation path')
 })

@@ -29,7 +29,7 @@ const MobileDashTopBar = (props: Props) => {
     queryRef
   )
   const {viewer} = data
-  const pageName = viewer?.pageName ?? 'Parabol'
+  const pageName = viewer?.pageName ?? 'Retrofabrik'
   return (
     <div className='flex h-14 max-w-full bg-surface-topbar print:hidden'>
       <div className='flex min-w-0 flex-1 items-center text-fg-topbar'>

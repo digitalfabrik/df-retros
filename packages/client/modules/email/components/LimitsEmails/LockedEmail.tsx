@@ -61,12 +61,12 @@ export default function LockedEmail(props: LimitsEmailProps) {
         <EmptySpace height={16} />
         <p style={copyStyle}>
           {`If you have any questions, or if you'd like to discuss enterprise plans, feel free to contact us — `}
-          <a style={linkStyle} href={`mailto:${ContactInfo.EMAIL_LOVE}`}>
+          <a style={linkStyle} href={`mailto:${ContactInfo.EMAIL}`}>
             {`we're here to help`}
           </a>
           {`.`}
         </p>
-        <p style={copyStyle}>{'Parabol Team'}</p>
+        <p style={copyStyle}>{'Retrofabrik Team'}</p>
         <EmptySpace height={16} />
       </EmailBlock>
       <EmailBlock hasBackgroundColor innerMaxWidth={innerMaxWidth}>

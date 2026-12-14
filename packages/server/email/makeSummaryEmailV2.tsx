@@ -113,7 +113,7 @@ const EmailFooter = (props: {meetingName: string}) => {
   return (
     <>
       <Section style={{marginTop: '32px'}}>
-        <Img src={logoImg} alt='Parabol' style={{marginBottom: '8px'}} />
+        <Img src={logoImg} alt='Retrofabrik' style={{marginBottom: '8px'}} />
         <Text style={brandSubtitle}>Collaborative Workflows & Insights</Text>
       </Section>
 
@@ -291,7 +291,7 @@ export const makeSummaryEmailV2 = async (
             </Section>
             <Section style={{marginBottom: '32px'}}>
               <Button style={ctaButton} href={CTAURL}>
-                See in Parabol
+                See in Retrofabrik
               </Button>
             </Section>
             <Section>
@@ -361,7 +361,7 @@ export const makeSummaryEmailV2 = async (
             {fallbackInsights}
             <Section style={{marginBottom: '32px'}}>
               <Button style={ctaButton} href={CTAURL}>
-                See Responses in Parabol
+                See Responses in Retrofabrik
               </Button>
             </Section>
             <EmailFooter meetingName='Standup' />

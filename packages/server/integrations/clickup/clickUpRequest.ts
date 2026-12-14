@@ -69,7 +69,7 @@ const unsharedWorkspaceError = (path: string, {query = {}, workspaceId}: ClickUp
       ? `ClickUp workspace ${namedId}`
       : 'This ClickUp workspace'
   return new ClickUpUnsharedWorkspaceError(
-    `${workspace} is not shared with Parabol. Reconnect ClickUp and select it`
+    `${workspace} is not shared with Retrofabrik. Reconnect ClickUp and select it`
   )
 }
 

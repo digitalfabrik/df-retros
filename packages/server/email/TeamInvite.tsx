@@ -162,7 +162,7 @@ const TeamInvite = (props: TeamInviteProps) => {
               <Section style={logoCellStyle}>
                 <a href={makeAppURL(appOrigin, 'me')} style={logoLinkStyle}>
                   <Img
-                    alt='Parabol, Inc. Logo'
+                    alt='Retrofabrik Logo'
                     height={42}
                     src={`${ExternalLinks.EMAIL_CDN}email-header-branding-color@3x.png`}
                     width={204}
@@ -191,17 +191,17 @@ const TeamInvite = (props: TeamInviteProps) => {
                   {inviterBlock}
                   {' has invited you to join a team ('}
                   <b>{teamName}</b>
-                  {') on Parabol.'}
+                  {') on Retrofabrik.'}
                 </Text>
               )}
               <Button href={inviteLink} style={ctaStyle}>
                 {meeting ? `Join ${meeting.name}` : 'Join Team'}
               </Button>
               <Text style={newToParabolStyle}>
-                <span style={boldStyle}>{'New to Parabol?'}</span>
+                <span style={boldStyle}>{'New to Retrofabrik?'}</span>
                 <br />
                 {
-                  'Parabol is software for remote teams to run online retrospective and check-in meetings. See the video and links below:'
+                  'Retrofabrik is software for remote teams to run online retrospective and check-in meetings. See the video and links below:'
                 }
               </Text>
               <a
@@ -217,7 +217,7 @@ const TeamInvite = (props: TeamInviteProps) => {
                 />
               </a>
               <Text style={emailCopyStyle}>
-                {'Learn more about Parabol meetings:'}
+                {'Learn more about Retrofabrik meetings:'}
                 <br />
                 <a
                   href={appendUTM(ExternalLinks.GETTING_STARTED_RETROS)}
@@ -248,8 +248,12 @@ const TeamInvite = (props: TeamInviteProps) => {
                 <br />
                 {emailProductTeamSignature}
                 <br />
-                <a href='mailto:love@parabol.co' style={emailLinkStyle} title='love@parabol.co'>
-                  {'love@parabol.co'}
+                <a
+                  href='mailto:tech@tuerantuer.org'
+                  style={emailLinkStyle}
+                  title='tech@tuerantuer.org'
+                >
+                  {'tech@tuerantuer.org'}
                 </a>
               </Text>
             </Container>

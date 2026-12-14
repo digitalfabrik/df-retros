@@ -32,11 +32,11 @@ const SubmittedForgotPasswordPage = (props: Props) => {
   const contactSupportCopy = (
     <>
       <a
-        href={'mailto:love@parabol.co'}
+        href={'mailto:tech@tuerantuer.org'}
         rel='noopener noreferrer'
         target='_blank'
         className='font-semibold text-sky-600 no-underline dark:text-accent'
-        title={'love@parabol.co'}
+        title={'tech@tuerantuer.org'}
       >
         {'click here '}
       </a>

@@ -81,7 +81,7 @@ const LinkTeamModal = () => {
 
   return (
     <Modal
-      title={`Link a Parabol Team to ${channel.name}`}
+      title={`Link a Retrofabrik Team to ${channel.name}`}
       commitButtonLabel='Link Team'
       handleClose={handleClose}
       handleCommit={handleLink}
@@ -91,7 +91,7 @@ const LinkTeamModal = () => {
       {unlinkedTeams && unlinkedTeams.length > 0 ? (
         <>
           <Select
-            label='Choose Parabol Team'
+            label='Choose Retrofabrik Team'
             required={true}
             value={selectedTeam}
             options={unlinkedTeams}
@@ -103,7 +103,7 @@ const LinkTeamModal = () => {
           <div>
             <p>
               All your teams are already linked to this channel. Visit{' '}
-              <a href={`${config?.parabolUrl}/newteam/`}>Parabol</a> to create new teams.
+              <a href={`${config?.parabolUrl}/newteam/`}>Retrofabrik</a> to create new teams.
             </p>
           </div>
         </>

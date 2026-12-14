@@ -9,7 +9,7 @@ const makeCreateLinearTaskComment = (
   const sanitizedCreator = creator.replace(/#(\d+)/g, '#\u200b$1')
   const sanitizedAssignee = assignee.replace(/#(\d+)/g, '#\u200b$1')
 
-  return `Created by ${sanitizedCreator} for ${sanitizedAssignee}\n\nSee the dashboard of [${teamName}](${teamDashboardUrl})\n\n*Powered by [Parabol](${ExternalLinks.INTEGRATIONS_LINEAR})*`
+  return `Created by ${sanitizedCreator} for ${sanitizedAssignee}\n\nSee the dashboard of [${teamName}](${teamDashboardUrl})\n\n*Powered by [Retrofabrik](${ExternalLinks.INTEGRATIONS_LINEAR})*`
 }
 
 export default makeCreateLinearTaskComment

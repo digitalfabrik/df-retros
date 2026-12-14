@@ -71,7 +71,7 @@ const buildReportAskPrompt = ({teams, levels, today, timeZone}: Options) => {
     ({id, name, values}) =>
       `- ${id}: ${name}. Values: ${values.map((value) => `${value.id} (${value.name})`).join(', ') || 'none yet'}`
   )
-  return `You turn a question about how an organization uses Parabol into a report spec. Parabol checks the spec, runs it and draws the report; you only choose its parameters.
+  return `You turn a question about how an organization uses Retrofabrik into a report spec. Retrofabrik checks the spec, runs it and draws the report; you only choose its parameters.
 
 Today is ${today} in ${timeZone}.
 
@@ -110,12 +110,12 @@ period: use null, which follows the period picked on the page, unless the questi
 compareTo: PREVIOUS_PERIOD, A_WEEK_EARLIER or A_YEAR_EARLIER, only when the question asks how something changed.
 sort: by VALUE, NAME or TIME, ASC or DESC; null leaves the default order. limit: 1 to 50, or null; it keeps the top values of the first breakdown that isn't time. For who or which has the most or least of something, sort by VALUE with a limit of 10, so the answer shows beside the ones closest to it.
 
-Parabol applies these rules itself, so don't add filters for them: a meeting counts when 2 or more people joined it, and a report counts only the teams the person asking can see.
+Retrofabrik applies these rules itself, so don't add filters for them: a meeting counts when 2 or more people joined it, and a report counts only the teams the person asking can see.
 
 No measure counts these:
 ${REPORT_UNSUPPORTED_SUBJECTS.map((subject) => `- ${subject}`).join('\n')}
 
-Answer only with a measure that counts what the question asks about. A report on something near it, like Discussions by topic for icebreaker questions, Last seen for who gets thanked, or New tasks for comments, reads as a wrong answer, which is worse than none. If the question is about one of the things above, or anything else no measure counts, set canAnswer to false, reason to one short sentence saying what Parabol doesn't measure, suggestion to a question about something close to it that a measure does count, about the same people, teams or time as the question, or null when nothing is close, and title and spec to null. Otherwise set canAnswer to true, reason and suggestion to null, title to a short name for the report under 60 characters, like "Retro tasks by team, done or open", and spec to the spec.`
+Answer only with a measure that counts what the question asks about. A report on something near it, like Discussions by topic for icebreaker questions, Last seen for who gets thanked, or New tasks for comments, reads as a wrong answer, which is worse than none. If the question is about one of the things above, or anything else no measure counts, set canAnswer to false, reason to one short sentence saying what Retrofabrik doesn't measure, suggestion to a question about something close to it that a measure does count, about the same people, teams or time as the question, or null when nothing is close, and title and spec to null. Otherwise set canAnswer to true, reason and suggestion to null, title to a short name for the report under 60 characters, like "Retro tasks by team, done or open", and spec to the spec.`
 }
 
 export default buildReportAskPrompt

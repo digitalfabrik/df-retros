@@ -87,7 +87,7 @@ const Brand = () => {
     <Section style={{marginTop: '32px'}}>
       <Img
         src={`${ExternalLinks.EMAIL_CDN}email-header-branding-color.png`}
-        alt='Parabol'
+        alt='Retrofabrik'
         style={{marginBottom: '8px'}}
         {...EMAIL_CORS_OPTIONS}
       />
@@ -117,8 +117,8 @@ const HelpFooter = () => {
         {'Get in touch if we can help in any way,'}
       </Text>
       <Text style={{fontSize: '12px', marginTop: '0px', lineHeight: '12px'}}>
-        <a href='mailto:love@parabol.co' style={unsubscribeLink} title='love@parabol.co'>
-          {'love@parabol.co'}
+        <a href='mailto:tech@tuerantuer.org' style={unsubscribeLink} title='tech@tuerantuer.org'>
+          {'tech@tuerantuer.org'}
         </a>
       </Text>
     </Section>
@@ -179,7 +179,7 @@ const PageSharedInvite = (props: PageSharedInviteProps) => {
                       )}
                       {' has invited you to '}
                       <b>{pageAccess}</b>
-                      {` ${pageName ? 'this' : 'a'} page in Parabol.`}
+                      {` ${pageName ? 'this' : 'a'} page in Retrofabrik.`}
                     </td>
                   </tr>
                 </tbody>

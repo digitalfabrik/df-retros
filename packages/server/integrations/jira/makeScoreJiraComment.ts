@@ -55,7 +55,7 @@ const makeScoreJiraComment = (
         },
         {
           type: 'text',
-          text: 'Parabol',
+          text: 'Retrofabrik',
           marks: [
             {
               type: 'link',

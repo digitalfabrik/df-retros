@@ -47,8 +47,8 @@ export const useInviteToMeeting = (meetingRef?: useInviteToMeeting_meeting$key) 
     const props = {
       attachments: [
         {
-          fallback: `Join the meeting ${meetingName} in Parabol`,
-          title: `You’re invited to join a ${readableMeetingType} meeting in Parabol.`,
+          fallback: `Join the meeting ${meetingName} in Retrofabrik`,
+          title: `You’re invited to join a ${readableMeetingType} meeting in Retrofabrik.`,
           color: PALETTE.GRAPE_500,
           fields: [
             {

@@ -1,21 +1,21 @@
 import ReactDOMServer from 'react-dom/server'
 import TeamInvite, {type TeamInviteProps} from './TeamInvite'
 
-const subjectLine = (inviterName: string): string => `${inviterName} has invited you to Parabol`
+const subjectLine = (inviterName: string): string => `${inviterName} has invited you to Retrofabrik`
 
 const teamInviteText = (props: Omit<TeamInviteProps, 'title'>) => {
   const {inviteeName, inviteeEmail, inviterName, inviterEmail, inviteLink, teamName} = props
   return `
 Hello ${inviteeName || inviteeEmail},
 
-${inviterName} (${inviterEmail}) has invited you to join a team on Parabol: ${teamName}
+${inviterName} (${inviterEmail}) has invited you to join a team on Retrofabrik: ${teamName}
 
-Parabol is software for remote teams to run online retrospective and check-in meetings.
+Retrofabrik is software for remote teams to run online retrospective and check-in meetings.
 
 Get started here: ${inviteLink}
 
 Your friends,
-The Parabol Product Team
+The Retrofabrik Team
 `
 }
 

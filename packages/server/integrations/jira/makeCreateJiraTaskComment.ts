@@ -80,7 +80,7 @@ const makeCreateJiraTaskComment = (
         },
         {
           type: 'text',
-          text: 'Parabol',
+          text: 'Retrofabrik',
           marks: [
             {
               type: 'link',

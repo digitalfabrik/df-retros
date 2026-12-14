@@ -9,7 +9,7 @@ export const getIsAnyUserOrgLocked = async (userId: string, dataLoader: DataLoad
   const unpaidOrg = orgs.filter(isValid).some((org) => !org.isPaid)
   if (unpaidOrg) {
     return new Error(
-      'One of your organizations is not paid. Please reach out to your account admin or support@parabol.co for more information'
+      'One of your organizations is not paid. Please reach out to your account admin or tech@tuerantuer.org for more information'
     )
   }
   return undefined

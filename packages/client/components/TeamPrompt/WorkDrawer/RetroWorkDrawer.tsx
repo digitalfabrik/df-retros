@@ -117,7 +117,7 @@ const RetroWorkDrawer = (props: Props) => {
     {
       icon: <ParabolLogoSVG />,
       service: PARABOL_TAB_KEY,
-      label: 'Parabol',
+      label: 'Retrofabrik',
       renderPanel: () => <ParabolTasksPanel meetingRef={meeting} />
     },
     ...serviceTabs

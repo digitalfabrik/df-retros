@@ -32,7 +32,7 @@ const deleteComment: MutationResolvers['deleteComment'] = async (
     })
   }
   if (createdBy !== viewerId && createdBy !== PARABOL_AI_USER_ID) {
-    throw new GraphQLError('Can only delete your own comment or Parabol AI comments', {
+    throw new GraphQLError('Can only delete your own comment or Retrofabrik AI comments', {
       extensions: {code: 'FORBIDDEN'}
     })
   }

@@ -339,7 +339,7 @@ export default class JiraServerRestManager implements TaskIntegrationManager {
     return `Created by ${creator} for ${assignee}
     See the dashboard of [${teamName}|${teamDashboardUrl}]
 
-    _Powered by [Parabol|${ExternalLinks.INTEGRATIONS_JIRASERVER}]_`
+    _Powered by [Retrofabrik|${ExternalLinks.INTEGRATIONS_JIRASERVER}]_`
   }
 
   private makeScoreComment(
@@ -351,7 +351,7 @@ export default class JiraServerRestManager implements TaskIntegrationManager {
     return `*${dimensionName}: ${finalScore}*
     [See the discussion|${discussionURL}] in ${meetingName}
 
-    _Powered by [Parabol|${ExternalLinks.GETTING_STARTED_SPRINT_POKER}]_`
+    _Powered by [Retrofabrik|${ExternalLinks.GETTING_STARTED_SPRINT_POKER}]_`
   }
 
   async addCreatedBySomeoneElseComment(

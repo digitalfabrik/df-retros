@@ -47,8 +47,12 @@ const ContactUsFooter = (props: Props) => {
       <tr>
         <td align='center' style={textStyle}>
           {'Email us:'}&nbsp;
-          <a href='mailto:love@parabol.co' style={linkStyle} title='Email us: love@parabol.co'>
-            {'love@parabol.co'}
+          <a
+            href='mailto:tech@tuerantuer.org'
+            style={linkStyle}
+            title='Email us: tech@tuerantuer.org'
+          >
+            {'tech@tuerantuer.org'}
           </a>
         </td>
       </tr>
@@ -60,7 +64,7 @@ const ContactUsFooter = (props: Props) => {
               rel='noopener noreferrer'
               style={linkStyle}
               target='_blank'
-              title='Navigate uncertainty with the Parabol Rhythm'
+              title='Navigate uncertainty with the Retrofabrik Rhythm'
             >
               Learn More
             </a>

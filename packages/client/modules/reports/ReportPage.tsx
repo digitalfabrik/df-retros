@@ -62,7 +62,7 @@ const ReportPage = ({
   const {organization} = viewer
   const levels = organization?.structure ?? []
   const name = title ?? describeReportSpec(spec, levels)
-  useDocumentTitle(`${name} | Reports | Parabol`, 'Reports')
+  useDocumentTitle(`${name} | Reports | Retrofabrik`, 'Reports')
   return (
     <ReportDrawerLayout>
       <div className='mx-auto flex w-full max-w-[1360px] flex-col gap-3 px-4 pt-4 pb-10 sm:px-8'>

@@ -22,7 +22,7 @@ const mapPromptToJoinOrgToToast = (
     autoDismiss: 0,
     showDismissButton: true,
     key: makeNotificationToastKey(notificationId),
-    message: `Your teammates at ${activeDomain} are loving Parabol! Do you want to join them?`,
+    message: `Your teammates at ${activeDomain} are loving Retrofabrik! Do you want to join them?`,
     action: {
       label: 'Request to Join',
       callback: () => {

@@ -13,12 +13,12 @@ const BeginDemoModal = (props: Props) => {
 
   return (
     <Dialog isOpen={isOpen}>
-      <DialogContent noClose hiddenTitle='Try the Parabol demo'>
+      <DialogContent noClose hiddenTitle='Try the Retrofabrik demo'>
         <div className='flex flex-col items-center px-4 pb-8'>
           <Chat className='h-12 w-12 text-sky-500' />
           <p className='mx-0 mt-4 mb-6 p-0 text-center text-[16px] leading-normal'>
-            Try Parabol for yourself by holding a 2-minute retrospective meeting with our simulated
-            colleagues
+            Try Retrofabrik for yourself by holding a 2-minute retrospective meeting with our
+            simulated colleagues
           </p>
           <Button variant='primary' onClick={startDemo} size='md'>
             Start Demo

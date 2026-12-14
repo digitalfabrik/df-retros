@@ -398,7 +398,7 @@ const ExportToCSV = (props: Props) => {
     const encodedUri = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.setAttribute('href', encodedUri)
-    link.setAttribute('download', `Parabol${label}_${teamName}_${numDate}.csv`)
+    link.setAttribute('download', `Retrofabrik${label}_${teamName}_${numDate}.csv`)
     document.body.appendChild(link) // Required for FF
     link.click()
     document.body.removeChild(link)

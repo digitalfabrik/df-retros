@@ -25,7 +25,7 @@ interface Props {
 const RATE_LIMIT_MESSAGE =
   'You’ve sent a lot of invitations in a short time. Wait a few minutes and try again, or share the invite link.'
 const NETWORK_ERROR_MESSAGE =
-  'Your invitations didn’t go out because Parabol couldn’t be reached. Check your connection and try again.'
+  'Your invitations didn’t go out because Retrofabrik couldn’t be reached. Check your connection and try again.'
 
 const getRequestErrorMessage = ({message, code}: MutationError) =>
   code === 'TOO_MANY_REQUESTS' ? RATE_LIMIT_MESSAGE : message

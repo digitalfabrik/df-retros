@@ -9,7 +9,7 @@ const makeScoreClickUpComment = (
   [
     `${dimensionName}: ${finalScore}`,
     `See the discussion in ${meetingName}: ${discussionURL}`,
-    `Powered by Parabol: ${ExternalLinks.GETTING_STARTED_SPRINT_POKER}`
+    `Powered by Retrofabrik: ${ExternalLinks.GETTING_STARTED_SPRINT_POKER}`
   ].join('\n\n')
 
 export default makeScoreClickUpComment

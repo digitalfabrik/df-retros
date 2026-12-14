@@ -30,7 +30,7 @@ const TREATMENTS = {
   textStyle: 'text color exported as plain text',
   highlight: 'highlight exported as plain text',
   taskBlock: 'exported as static content — not a Confluence task',
-  pageLinkBlock: 'linked to the Parabol page',
+  pageLinkBlock: 'linked to the Retrofabrik page',
   syncedBlock: 'skipped — not available to this export',
   syncedBlockLimit: 'skipped — nested too deeply or repeated too often',
   fileUpload: 'in-progress upload skipped',
@@ -455,7 +455,7 @@ export const convertTipTapToConfluenceStorage = (
     .slice(1)
     .map((node) => emitBlock(node, state))
     .join('')
-  const footer = `<p><em>Exported from Parabol · <a href="${escapeHtml(ctx.parabolPageUrl)}">Open the live page</a></em></p>`
+  const footer = `<p><em>Exported from Retrofabrik · <a href="${escapeHtml(ctx.parabolPageUrl)}">Open the live page</a></em></p>`
   const degraded = [...state.census.entries()]
     .map(([blockType, {count, treatment}]) => ({blockType, count, treatment}))
     .sort((a, b) => a.blockType.localeCompare(b.blockType))

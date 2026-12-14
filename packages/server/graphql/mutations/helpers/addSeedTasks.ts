@@ -31,7 +31,7 @@ async function getSeedTasks(teamId: string) {
       sortOrder: 0,
       content: JSON.stringify(
         generateJSON(
-          `<p>Parabol supports integrations for Jira, GitHub, GitLab, Slack and Mattermost. Connect your tools in <a href="${integrationURL}">Integrations</a>.</p>`,
+          `<p>Retrofabrik supports integrations for Jira, GitHub, GitLab, Slack and Mattermost. Connect your tools in <a href="${integrationURL}">Integrations</a>.</p>`,
           serverTipTapExtensions
         )
       ),

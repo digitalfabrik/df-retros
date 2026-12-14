@@ -213,7 +213,7 @@ const mapTeamCategories = (templates: readonly Template[]) => {
     {} as Record<string, Template[]>
   )
 
-  mapped['Parabol'] = publicTemplates
+  mapped['Retrofabrik'] = publicTemplates
   return mapped
 }
 
@@ -330,7 +330,7 @@ export const ActivityLibrary = (props: Props) => {
               <Link className='mr-6 block lg:hidden' title='My Dashboard' to='/meetings'>
                 <IconLabel icon={'arrow_back'} iconLarge />
               </Link>
-              <img className='mr-3 w-8' crossOrigin='' alt='Parabol' src={logoMarkPurple} />
+              <img className='mr-3 w-8' crossOrigin='' alt='Retrofabrik' src={logoMarkPurple} />
               <div className='hidden shrink-0 font-semibold text-lg md:block lg:text-xl'>
                 Start Activity
               </div>

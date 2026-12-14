@@ -9,7 +9,7 @@ const makeCreateClickUpTaskComment = (
   [
     `Created by ${creator} for ${assignee}`,
     `See the dashboard of ${teamName}: ${teamDashboardUrl}`,
-    `Powered by Parabol: ${ExternalLinks.INTEGRATIONS}`
+    `Powered by Retrofabrik: ${ExternalLinks.INTEGRATIONS}`
   ].join('\n\n')
 
 export default makeCreateClickUpTaskComment

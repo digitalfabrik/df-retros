@@ -98,7 +98,7 @@ const ScopePhaseArea = (props: Props) => {
   )
   const parabol: ScopePhaseTab = {
     key: PARABOL_TAB_KEY,
-    title: 'Parabol',
+    title: 'Retrofabrik',
     isConnected: true,
     orgTaskCount: 0,
     icon: <ParabolLogoSVG />,

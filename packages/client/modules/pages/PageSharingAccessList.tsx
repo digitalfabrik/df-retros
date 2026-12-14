@@ -123,7 +123,7 @@ export const PageSharingAccessList = (props: Props) => {
       )}
       {isOrphan && (
         <div className='mb-2 rounded-md border border-fg-primary p-2 text-fg-primary text-sm'>
-          {'The owner of this page has left Parabol.'}
+          {'The owner of this page has left Retrofabrik.'}
           <span className={'inline'}>
             {' To claim ownership, '}
             <span

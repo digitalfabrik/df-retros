@@ -20,10 +20,10 @@ You have ${notificationCount} new ${plural(
 
 You can see everything on your plate in the Tasks view: ${taskUrl}
 
-If you need anything from us, don’t hesitate to reach out at ${ContactInfo.EMAIL_LOVE}.
+If you need anything from us, don’t hesitate to reach out at ${ContactInfo.EMAIL}.
 
 Have fun & do great work,
-- Parabol Team
+- Retrofabrik Team
 ${ExternalLinks.TEAM}
 `
 }

@@ -80,7 +80,7 @@ const ReportView = (props: Props) => {
   if (notes.some(({kind}) => kind === 'SPEND_FOR_BILLING_LEADERS')) {
     return (
       <p className='m-0 py-6 text-center text-fg-secondary text-sm'>
-        Only billing leaders and org admins can see what the organization spends on Parabol.
+        Only billing leaders and org admins can see what the organization spends on Retrofabrik.
       </p>
     )
   }

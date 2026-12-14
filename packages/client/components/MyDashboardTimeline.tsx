@@ -49,7 +49,7 @@ const MyDashboardTimeline = (props: Props) => {
     queryRef
   )
   const {viewer} = data
-  useDocumentTitle('My History | Parabol', 'History')
+  useDocumentTitle('My History | Retrofabrik', 'History')
   return (
     <div className='flex'>
       <div className='flex h-auto flex-1 justify-center px-4 pt-4'>

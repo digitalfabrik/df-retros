@@ -63,7 +63,7 @@ const TeamPromptWorkDrawer = ({meetingRef}: Props) => {
   const [instructions, setInstructions] = useLocalStorageState('Inspiration:instructions', '')
   const [settingsOpen, setSettingsOpen] = useState(false)
   const aiOffMessage = !window.__ACTION__.hasOpenAI
-    ? 'AI drafting is turned off for this Parabol instance. Ask your org admin to turn it on.'
+    ? 'AI drafting is turned off for this Retrofabrik instance. Ask your org admin to turn it on.'
     : !meeting.organization.useAI
       ? 'AI drafting is turned off for your organization. Ask your org admin to turn it on.'
       : null

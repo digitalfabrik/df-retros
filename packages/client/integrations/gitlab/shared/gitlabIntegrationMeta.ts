@@ -4,5 +4,5 @@ import {Providers} from '../../../types/constEnums'
 export const gitlabIntegrationMeta = {
   service: 'gitlab',
   title: Providers.GITLAB_NAME,
-  description: 'Use GitLab Issues from within Parabol.'
+  description: 'Use GitLab Issues from within Retrofabrik.'
 } satisfies IntegrationMeta

@@ -25,8 +25,8 @@ const rewriteServiceWorker = () => {
 const makeManifest = () => {
   // If src is relative, then it will be relative to the manifest location, so manifest.json must be at root /
   const manifest = {
-    short_name: 'Parabol',
-    name: 'Parabol',
+    short_name: 'Retrofabrik',
+    name: 'Retrofabrik',
     description:
       'Open-source agile meetings and team health checks: retrospectives, Sprint Poker, standups, and anonymous engagement surveys.',
     icons: [
@@ -93,7 +93,7 @@ const rewriteIndexHTML = () => {
     `<meta property="og:image" content="${socialCardURL}"/>`,
     '<meta property="og:image:width" content="1200"/>',
     '<meta property="og:image:height" content="630"/>',
-    '<meta property="og:image:alt" content="Parabol retrospective, Sprint Poker and check-in meetings"/>'
+    '<meta property="og:image:alt" content="Retrofabrik retrospective, Sprint Poker and check-in meetings"/>'
   ].join('')
   // the client build minified the skeleton
   return skeleton

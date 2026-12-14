@@ -25,7 +25,7 @@ const orgPlanDetails: Record<TierEnum, PlanDetails> = {
     included: [
       {title: 'Retros, Sprint Poker, standups, check-ins and Team Health'},
       {title: 'Unlimited teammates'},
-      {title: 'Every Parabol template'},
+      {title: 'Every Retrofabrik template'},
       {title: 'Jira, GitHub, GitLab, Slack', detail: 'and other integrations'}
     ],
     limits: [
@@ -36,7 +36,7 @@ const orgPlanDetails: Record<TierEnum, PlanDetails> = {
     ]
   },
   team: {
-    audience: 'For orgs where every team runs on Parabol',
+    audience: 'For orgs where every team runs on Retrofabrik',
     price: `$${MONTHLY_PRICE}`,
     priceUnit: 'per active user / month',
     included: [

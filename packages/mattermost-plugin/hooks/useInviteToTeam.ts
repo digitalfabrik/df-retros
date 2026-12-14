@@ -40,8 +40,8 @@ export const useInviteToTeam = (teamRef?: useInviteToTeam_team$key) => {
       attachments: [
         {
           //title: `${userName} invited you to join a team in [Parabol](${teamUrl})`,
-          title: `You’re invited to join a team in Parabol.`,
-          fallback: `Join the team ${teamName} in Parabol`,
+          title: `You’re invited to join a team in Retrofabrik.`,
+          fallback: `Join the team ${teamName} in Retrofabrik`,
           color: PALETTE.GRAPE_500,
           fields: [
             {short: true, title: 'Team', value: teamName},

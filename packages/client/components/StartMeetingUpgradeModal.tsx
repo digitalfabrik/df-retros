@@ -47,7 +47,7 @@ const StartMeetingUpgradeModal = (props: Props) => {
         <p className='mt-2 text-fg-primary text-sm leading-5'>
           {'Your company has run '}
           <span className='font-semibold text-accent'>{meetingCount} meetings</span>
-          {' on Parabol and currently has '}
+          {' on Retrofabrik and currently has '}
           <span className='font-semibold text-accent'>{teamCount} active teams</span>
           {'. '}
           {isHardBlock

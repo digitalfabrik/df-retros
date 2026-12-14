@@ -144,7 +144,7 @@ const MeetingsDash = (props: Props) => {
     filteredMeetings.length > 0 ||
     filteredScheduledSeries.length > 0 ||
     filteredSeriesGroups.length > 0
-  useDocumentTitle('Meetings | Parabol', 'Meetings')
+  useDocumentTitle('Meetings | Retrofabrik', 'Meetings')
   if (!viewer || !cardsPerRow) return null
 
   return (

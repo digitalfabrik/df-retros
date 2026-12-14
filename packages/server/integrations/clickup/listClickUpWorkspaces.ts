@@ -6,7 +6,9 @@ const WORKSPACES_MAX_AGE = ms('5m')
 
 export class ClickUpNoWorkspaceError extends Error {
   constructor() {
-    super('No ClickUp workspace is shared with Parabol. Reconnect ClickUp and select a workspace')
+    super(
+      'No ClickUp workspace is shared with Retrofabrik. Reconnect ClickUp and select a workspace'
+    )
   }
 }
 

@@ -61,8 +61,8 @@ export const convertDatabasePageToStorage = (
     })
     .join('')
 
-  const note = `<p><em>Snapshot from Parabol · ${escapeHtml(ctx.snapshotDate)} · <a href="${escapeHtml(ctx.parabolPageUrl)}">live version ↗</a></em></p>`
-  const footer = `<p><em>Exported from Parabol · <a href="${escapeHtml(ctx.parabolPageUrl)}">Open the live page</a></em></p>`
+  const note = `<p><em>Snapshot from Retrofabrik · ${escapeHtml(ctx.snapshotDate)} · <a href="${escapeHtml(ctx.parabolPageUrl)}">live version ↗</a></em></p>`
+  const footer = `<p><em>Exported from Retrofabrik · <a href="${escapeHtml(ctx.parabolPageUrl)}">Open the live page</a></em></p>`
   return {
     title: ctx.pageTitle,
     xhtml: `${note}<table><tbody>${headerRow}${bodyRows}</tbody></table>${footer}`,

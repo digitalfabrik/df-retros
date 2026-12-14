@@ -134,7 +134,7 @@ const CreateAccountSection = () => {
       </tr>
       <tr>
         <td align='center' style={subHeadingStyle}>
-          {'The Parabol Difference'}
+          {'The Retrofabrik Difference'}
         </td>
       </tr>
       <tr>
