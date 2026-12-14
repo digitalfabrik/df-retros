@@ -15,7 +15,6 @@ env:
 # The jobs run in parallel, and each one builds only what its own checks need
 jobs:
   # The suites in packages/server/__tests__ call the built server. Every other server suite runs in the unit job without one.
-  # The full build makes this the slowest job, so it is the only one on a paid runner
   integration:
     runs-on: ubuntu-latest
     timeout-minutes: 12
