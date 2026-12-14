@@ -109,7 +109,7 @@ test('clickUpRequest does not deactivate on OAUTH_027', async () => {
   const result = await clickUpRequest(auth, '/team/9012345/space', {query: {archived: false}})
   expect(result).toBeInstanceOf(Error)
   expect((result as Error).message).toBe(
-    'ClickUp workspace 9012345 is not shared with Parabol. Reconnect ClickUp and select it'
+    'ClickUp workspace 9012345 is not shared with Retrofabrik. Reconnect ClickUp and select it'
   )
   expect(mockDeactivate).not.toHaveBeenCalled()
 })
@@ -118,17 +118,17 @@ test.each([
   [
     '/task/ENG-12',
     {query: {custom_task_ids: true, team_id: '9012345'}},
-    'ClickUp workspace 9012345 is not shared with Parabol. Reconnect ClickUp and select it'
+    'ClickUp workspace 9012345 is not shared with Retrofabrik. Reconnect ClickUp and select it'
   ],
   [
     '/space/790/folder',
     {query: {archived: false}, workspaceId: '9012345'},
-    'ClickUp workspace 9012345 is not shared with Parabol. Reconnect ClickUp and select it'
+    'ClickUp workspace 9012345 is not shared with Retrofabrik. Reconnect ClickUp and select it'
   ],
   [
     '/task/86abc',
     {},
-    'This ClickUp workspace is not shared with Parabol. Reconnect ClickUp and select it'
+    'This ClickUp workspace is not shared with Retrofabrik. Reconnect ClickUp and select it'
   ]
 ])('clickUpRequest names the unshared workspace of %s when it can', async (path, init, message) => {
   mockFetch.mockResolvedValue(jsonResponse({err: 'Team not authorized', ECODE: 'OAUTH_041'}, 401))

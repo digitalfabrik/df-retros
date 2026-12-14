@@ -13,7 +13,7 @@ const makeCreateGitLabTaskComment = (
 
   See the dashboard of [${teamName}](${teamDashboardUrl})
 
-  *Powered by [Parabol](${ExternalLinks.INTEGRATIONS_GITLAB})*`
+  *Powered by [Retrofabrik](${ExternalLinks.INTEGRATIONS_GITLAB})*`
 }
 
 export default makeCreateGitLabTaskComment

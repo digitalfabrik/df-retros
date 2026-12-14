@@ -259,7 +259,7 @@ test.each([
     'https://app.clickup.com/t/9012345/ENG-12',
     '/task/ENG-12',
     jsonResponse({err: 'Team not authorized', ECODE: 'OAUTH_027'}, 401),
-    'ClickUp workspace 9012345 is not shared with Parabol. Reconnect ClickUp and select it'
+    'ClickUp workspace 9012345 is not shared with Retrofabrik. Reconnect ClickUp and select it'
   ],
   [
     'https://app.clickup.com/t/86abc',
@@ -351,7 +351,8 @@ test('searchClickUpTasks says to reconnect when no workspace is shared, and does
   const res = await searchClickUpTasks(ctx, params)
   expect(res).toBeInstanceOf(Error)
   expect(res).toMatchObject({
-    message: 'No ClickUp workspace is shared with Parabol. Reconnect ClickUp and select a workspace'
+    message:
+      'No ClickUp workspace is shared with Retrofabrik. Reconnect ClickUp and select a workspace'
   })
   expect(requestedUrls().map(({pathname}) => pathname)).toEqual(['/api/v2/team'])
 

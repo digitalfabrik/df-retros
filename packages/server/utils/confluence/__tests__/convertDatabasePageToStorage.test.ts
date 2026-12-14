@@ -39,12 +39,12 @@ describe('convertDatabasePageToStorage', () => {
   it('renders a static table with header note, check marks, and status lozenges', () => {
     const {title, xhtml, degraded} = convertDatabasePageToStorage(buildDatabaseDoc(), ctx)
     expect(title).toBe('Sprint Tracker')
-    expect(xhtml).toContain('Snapshot from Parabol · Jul 27, 2026')
+    expect(xhtml).toContain('Snapshot from Retrofabrik · Jul 27, 2026')
     expect(xhtml).toContain('<th>Task</th><th>Done?</th><th>Status</th>')
     expect(xhtml).toContain('<td>Ship &amp; test</td><td>✓</td>')
     expect(xhtml).toContain('<ac:parameter ac:name="title">On track</ac:parameter>')
     expect(xhtml).toContain('<td>Write docs</td><td>—</td><td></td>')
-    expect(xhtml).toContain('Exported from Parabol')
+    expect(xhtml).toContain('Exported from Retrofabrik')
     expect(degraded).toEqual([
       {blockType: 'database', count: 1, treatment: 'exported as a static table snapshot'}
     ])
