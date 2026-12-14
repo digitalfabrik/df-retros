@@ -17,13 +17,16 @@ setLogService('embedder')
 registerFatalErrorHandlers()
 logProcessWarnings()
 
+// pm2.config.js does not restart the embedder after this code
+const EMBEDDER_DISABLED_EXIT_CODE = 78
+
 const run = async () => {
   const SERVER_ID = process.env.SERVER_ID
   if (!SERVER_ID) throw new Error('env.SERVER_ID is required')
   const NUM_WORKERS = parseInt(process.env.AI_EMBEDDER_WORKERS!)
   if (!(NUM_WORKERS > 0)) {
-    Logger.log('env.AI_EMBEDDER_WORKERS is < 0. Embedder will not run.')
-    return
+    Logger.log('env.AI_EMBEDDER_WORKERS is < 1. Embedder will not run.')
+    process.exit(EMBEDDER_DISABLED_EXIT_CODE)
   }
 
   const redis = new RedisInstance(`embedder_${SERVER_ID}`)

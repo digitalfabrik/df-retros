@@ -23,6 +23,8 @@ module.exports = {
       instances: 1,
       increment_var: 'SERVER_ID',
       autorestart: true,
+      // EMBEDDER_DISABLED_EXIT_CODE in packages/embedder/embedder.ts: no AI_EMBEDDER_WORKERS, so restarting would only loop
+      stop_exit_codes: [78],
       watch: false,
       max_memory_restart: '4096M',
       env: {
