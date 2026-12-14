@@ -13,6 +13,7 @@ import {BezierCurve, Breakpoint, ElementWidth, ZIndex} from '~/types/constEnums'
 import findStageAfterId from '~/utils/meetings/findStageAfterId'
 import type {NewMeetingPhaseTypeEnum} from '../__generated__/MeetingControlBar_meeting.graphql'
 import useClickConfirmation from '../hooks/useClickConfirmation'
+import {availableTracks} from '../hooks/useMeetingMusicSync'
 import {cn} from '../ui/cn'
 import showTimerInPhase from '../utils/showTimerInPhase'
 import BottomControlBarMusic from './BottomControlBarMusic'
@@ -112,7 +113,7 @@ const MeetingControlBar = (props: Props) => {
   // poker participants advance themselves, but only through stages the facilitator has unlocked
   const canGotoNext = !!nextStage && (isFacilitating || (isPoker && nextStage.isNavigable))
   const getPossibleButtons = () => {
-    const buttons = ['music']
+    const buttons = availableTracks.length > 0 ? ['music'] : []
     if (isFacilitating && !isComplete && showTimerInPhase(phaseType)) buttons.push('timer')
     if (isDesktop) buttons.push('tips')
     if (!isFacilitating && !isCheckIn && !isComplete && !isPoker) buttons.push('ready')
