@@ -1,7 +1,7 @@
 import {getNewDataLoader} from '../server/dataloader/getNewDataLoader'
 import type {DataLoaderWorker} from '../server/graphql/graphql'
 import type {Tierenum} from '../server/postgres/types/pg'
-import getRedis, {type RedisPipelineResponse} from '../server/utils/getRedis'
+import incrementSlidingWindow from '../server/utils/incrementSlidingWindow'
 
 const BASE_EPOCH = Math.floor(new Date('2026-01-01').getTime() / 1000)
 export const FAILED_JOB_PENALTY = 50_000
@@ -26,33 +26,10 @@ const userTierWeights: Record<Tierenum, number> = {
 
 const getThrottlePenalty = async (userId: string | undefined | null) => {
   if (!userId) return 0
-  const key = `embedThrottle:${userId}`
-  const now = Math.floor(Date.now() / 1000)
-
-  const bucketSize = 60 // 1-minute buckets
-  const windowSize = 3600 // 1-hour window
-
-  const currentBucket = (Math.floor(now / bucketSize) * bucketSize).toString()
-  const redis = getRedis()
-
-  // 1. Atomic Write & Read
-  const results = (await redis
-    .multi()
-    .hincrby(key, currentBucket, 1)
-    .hexpire(key, windowSize, 'FIELDS', 1, currentBucket)
-    .hgetall(key)
-    .expire(key, windowSize + bucketSize)
-    .exec()) as [
-    RedisPipelineResponse<number>,
-    RedisPipelineResponse<number[]>,
-    RedisPipelineResponse<Record<string, string>>,
-    RedisPipelineResponse<number>
-  ]
-
-  const allBuckets = results?.[2]?.[1] || {}
+  const {liveBuckets} = await incrementSlidingWindow(`embedThrottle:${userId}`, 1)
   let totalCount = 0
-  for (const countStr of Object.values(allBuckets)) {
-    totalCount += parseInt(countStr, 10)
+  for (const count of Object.values(liveBuckets)) {
+    totalCount += count
   }
 
   // no penalty for < 10 queries in the last hour. Exponential penalty after that

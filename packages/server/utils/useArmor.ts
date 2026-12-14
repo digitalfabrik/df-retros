@@ -11,7 +11,7 @@ import type {Tierenum} from '../postgres/types/pg'
 import type {ServerContext} from '../yoga'
 import {getUserId} from './authorization'
 import {BoundedCache} from './BoundedCache'
-import getRedis, {type RedisPipelineResponse} from './getRedis'
+import incrementSlidingWindow from './incrementSlidingWindow'
 import {Logger} from './Logger'
 
 const queryCostCache = new BoundedCache<string, number>(100)
@@ -33,44 +33,21 @@ export function parseWithTokenLimit(source: string | Source, options?: ParseOpti
 }
 
 const checkUsage = async (userId: string, cost: number) => {
-  const key = `adhocGQL:${userId}`
-  const now = Math.floor(Date.now() / 1000)
-
-  const bucketSize = 60 // 1-minute buckets
-  const windowSize = 3600 // 1-hour window
-
-  const currentBucketTs = Math.floor(now / bucketSize) * bucketSize
-  const currentBucket = currentBucketTs.toString()
-  const redis = getRedis()
-  const roundedCost = Math.round(cost)
-  // 1. Atomic Write & Read
-  const results = (await redis
-    .multi()
-    .hincrby(key, currentBucket, roundedCost)
-    .hexpire(key, windowSize, 'FIELDS', 1, currentBucket)
-    .hgetall(key)
-    .expire(key, windowSize + bucketSize)
-    .exec()) as [
-    RedisPipelineResponse<number>,
-    RedisPipelineResponse<number[]>,
-    RedisPipelineResponse<Record<string, string>>,
-    RedisPipelineResponse<number>
-  ]
-
-  const allBuckets = results?.[2]?.[1] || {}
+  const {liveBuckets, currentBucket, currentBucketTs, bucketSize, windowSize} =
+    await incrementSlidingWindow(`adhocGQL:${userId}`, Math.round(cost))
   let totalCost = 0
-  for (const countStr of Object.values(allBuckets)) {
-    totalCost += parseInt(countStr, 10)
+  for (const bucketCost of Object.values(liveBuckets)) {
+    totalCost += bucketCost
   }
 
   const burstReset = currentBucketTs + bucketSize
-  const bucketKeys = Object.keys(allBuckets).map(Number)
+  const bucketKeys = Object.keys(liveBuckets).map(Number)
   const oldestBucketTs = bucketKeys.length > 0 ? Math.min(...bucketKeys) : currentBucketTs
   const sessionReset = oldestBucketTs + windowSize
 
   return {
     lastHour: totalCost,
-    lastMinute: parseInt(allBuckets[currentBucket]!, 10),
+    lastMinute: liveBuckets[currentBucket]!,
     burstReset,
     sessionReset
   }
