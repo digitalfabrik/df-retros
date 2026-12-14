@@ -69,7 +69,7 @@ const TeamHealthResponsePhase = (props: Props) => {
   // an anonymous comment is reworded by AI before the team reads it, so without AI the only honest
   // option is to send it as written
   const aiDisabledReason = !window.__ACTION__.hasOpenAI
-    ? 'This Parabol instance has AI turned off, so comments are shared exactly as written.'
+    ? 'This Retrofabrik instance has AI turned off, so comments are shared exactly as written.'
     : !organization.useAI
       ? 'Your organization has AI turned off, so comments are shared exactly as written.'
       : null

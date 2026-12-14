@@ -78,7 +78,7 @@ const SummaryHeader = (props: Props) => {
         <tr>
           <td align='center' style={{paddingTop: 16}}>
             <img
-              alt='Parabol Logo'
+              alt='Retrofabrik Logo'
               src={`${ExternalLinks.EMAIL_CDN}mark-color@3x.png`}
               height='32'
               width='34'

@@ -31,7 +31,7 @@ const PromptToJoinOrgNotification = (props: Props) => {
 
   return (
     <NotificationTemplate
-      message={`Your teammates at ${activeDomain} are loving Parabol! Do you want to join them?`}
+      message={`Your teammates at ${activeDomain} are loving Retrofabrik! Do you want to join them?`}
       action={<NotificationAction label={'Request to Join'} onClick={onActionClick} />}
       notification={notification}
     />

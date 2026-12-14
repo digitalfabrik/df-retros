@@ -29,7 +29,7 @@ export const getIsUserIdApprovedByOrg = async (
   const maybeError = await getIsEmailApprovedByOrg(email, orgId, dataLoader)
   if (maybeError) {
     const {name: orgName} = await dataLoader.get('organizations').loadNonNull(orgId)
-    const message = `${email} is not on ${orgName}'s approved list of users. Please reach out to your account admin or support@parabol.co for more information`
+    const message = `${email} is not on ${orgName}'s approved list of users. Please reach out to your account admin or tech@tuerantuer.org for more information`
     return new OrgApprovalError('NOT_APPROVED', message)
   }
   const isEmailUnverified = identities.some((identity) => !identity.isEmailVerified)

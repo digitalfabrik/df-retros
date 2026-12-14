@@ -150,7 +150,7 @@ describe('convertTipTapToConfluenceStorage', () => {
   it('appends the Exported-from-Parabol footer with the live-page link', () => {
     const {xhtml} = convertTipTapToConfluenceStorage(kitchenSink, ctx)
     expect(xhtml.endsWith('</p>')).toBe(true)
-    expect(xhtml).toContain('Exported from Parabol')
+    expect(xhtml).toContain('Exported from Retrofabrik')
     expect(xhtml).toContain('href="https://dev.parabol.co/pages/kitchen-sink-777"')
   })
 
@@ -224,7 +224,7 @@ describe('convertTipTapToConfluenceStorage', () => {
           ]
         },
         ctx
-      ).xhtml.replace(/<p><em>Exported from Parabol.*$/, '')
+      ).xhtml.replace(/<p><em>Exported from Retrofabrik.*$/, '')
 
     it('exports each tone as the storage form Confluence itself saves', () => {
       expect(exportOne(callout('info', [p('x')]))).toBe(

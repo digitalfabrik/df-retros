@@ -16,7 +16,7 @@ const buildSeriesEventDescription = (meetingSeriesId: number, name: string) => {
     appOrigin,
     `meeting-series/${buildMeetingSeriesSlug(meetingSeriesId, name)}`
   )
-  return `Here's the link to your Parabol meeting: ${meetingUrl}
+  return `Here's the link to your Retrofabrik meeting: ${meetingUrl}
 
 `
 }
@@ -69,7 +69,7 @@ const createGcalEvent = async (
   const attendeesWithEmailObjects = invitees?.map((email) => ({email}))
   const description = meetingSeriesId
     ? buildSeriesEventDescription(meetingSeriesId, name)
-    : `Here's the link to your Parabol meeting: ${
+    : `Here's the link to your Retrofabrik meeting: ${
         meetingId ? makeAppURL(appOrigin, `meet/${meetingId}`) : makeAppURL(appOrigin, 'meetings')
       }
 

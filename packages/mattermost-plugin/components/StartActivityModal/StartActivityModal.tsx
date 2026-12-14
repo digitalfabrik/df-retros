@@ -121,12 +121,12 @@ const StartActivityModal = () => {
   }
 
   if (!linkedTeams || linkedTeams.length === 0) {
-    return <NoLinkedTeamsModal title='Start a Parabol Activity' handleClose={handleClose} />
+    return <NoLinkedTeamsModal title='Start a Retrofabrik Activity' handleClose={handleClose} />
   }
 
   return (
     <Modal
-      title='Start a Parabol Activity'
+      title='Start a Retrofabrik Activity'
       commitButtonLabel='Start Activity'
       handleClose={handleClose}
       handleCommit={handleStart}
@@ -137,13 +137,13 @@ const StartActivityModal = () => {
         <p>
           To see the full details for any activity, visit{' '}
           <a href={`${config?.parabolUrl}/activity-library/`} target='_blank' rel='noreferrer'>
-            {"Parabol's Activity Library"}
+            {"Retrofabrik's Activity Library"}
           </a>
         </p>
       </div>
       {linkedTeams && (
         <Select
-          label='Choose Parabol Team'
+          label='Choose Retrofabrik Team'
           required={true}
           options={linkedTeams}
           value={selectedTeam}

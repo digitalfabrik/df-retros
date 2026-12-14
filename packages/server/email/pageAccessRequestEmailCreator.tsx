@@ -3,8 +3,8 @@ import PageAccessRequest, {type PageAccessRequestProps, pageRoles} from './PageA
 
 const subjectLine = (requesterName: string, isSyncedBlock: boolean): string =>
   isSyncedBlock
-    ? `${requesterName} wants to view a synced block on Parabol`
-    : `${requesterName} has requested access to a Page on Parabol`
+    ? `${requesterName} wants to view a synced block on Retrofabrik`
+    : `${requesterName} has requested access to a Page on Retrofabrik`
 
 const plaintext = (props: Omit<PageAccessRequestProps, 'title'>) => {
   const {requesterName, requesterEmail, pageName, pageLink, role, reason, isSyncedBlock} = props
@@ -14,7 +14,7 @@ const plaintext = (props: Omit<PageAccessRequestProps, 'title'>) => {
   const reasonBlock = reason ? `${reason}`.replace(/^/gm, '| ') : ''
   const headline = isSyncedBlock
     ? `${requester} wants to view the synced block ${pageName}.`
-    : `${requester} has requested to ${pageAccess} ${pageName ? `this page in Parabol: ${pageName}` : 'a page in Parabol'}`
+    : `${requester} has requested to ${pageAccess} ${pageName ? `this page in Retrofabrik: ${pageName}` : 'a page in Retrofabrik'}`
 
   return `
 ${headline}
@@ -23,7 +23,7 @@ ${reasonBlock}
 Review the Page permissions here: ${pageLink}
 
 Your friends,
-The Parabol Product Team
+The Retrofabrik Team
 `
 }
 

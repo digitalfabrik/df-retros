@@ -15,7 +15,7 @@ import fetchIssues from './fetchIssues'
 import {formatIssuesForAI} from './issuesForAI'
 
 const sourceLabel = (service: ServiceEnum) =>
-  service === 'PARABOL' ? 'Parabol' : (getServerIntegration(service)?.title ?? service)
+  service === 'PARABOL' ? 'Retrofabrik' : (getServerIntegration(service)?.title ?? service)
 
 // A standup's draft combines every source, so its items share this key instead of a service
 const INSPIRATION_DRAFT_SERVICE = 'draft'

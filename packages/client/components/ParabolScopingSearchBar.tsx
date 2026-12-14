@@ -45,7 +45,7 @@ const ParabolScopingSearchBar = (props: Props) => {
     <ScopingSearchBar currentFilters={currentFilters}>
       <ScopingSearchHistoryToggle />
       <ScopingSearchInput
-        placeholder={'Search Parabol tasks'}
+        placeholder={'Search Retrofabrik tasks'}
         queryString={queryString ?? ''}
         onQueryStringChange={setQueryString}
       />

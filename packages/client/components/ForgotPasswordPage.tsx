@@ -115,10 +115,10 @@ const ForgotPasswordPage = (props: Props) => {
                   {'Oh no! Something went wrong. Try again or '}{' '}
                   <a
                     className='text-[12px] text-fg-error underline'
-                    href={'mailto:love@parabol.co'}
+                    href={'mailto:tech@tuerantuer.org'}
                     rel='noopener noreferrer'
                     target='_blank'
-                    title={'love@parabol.co'}
+                    title={'tech@tuerantuer.org'}
                   >
                     {'contact us'}.
                   </a>

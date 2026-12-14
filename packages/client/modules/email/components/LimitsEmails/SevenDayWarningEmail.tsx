@@ -39,14 +39,14 @@ export default function SevenDayWarningEmail(props: LimitsEmailProps) {
         <p style={{...copyStyle, marginBottom: '0px'}}>
           {'This is a follow-up notification to remind you that '}
           <span style={{fontWeight: 600}}>
-            {`${orgName}'s Parabol account is at risk of deactivation`}
+            {`${orgName}'s Retrofabrik account is at risk of deactivation`}
           </span>
           {' because you’ve exceeded the two team limit on your '}
           <a style={linkStyle} href={ExternalLinks.PRICING_LINK}>
             {'Starter Plan'}
           </a>
           {
-            '. Once your account is deactivated, you will lose access to your teams and won’t be able to run Retrospective, Sprint Poker or Standup meetings with Parabol.'
+            '. Once your account is deactivated, you will lose access to your teams and won’t be able to run Retrospective, Sprint Poker or Standup meetings with Retrofabrik.'
           }
         </p>
         <EmptySpace height={16} />
@@ -68,12 +68,12 @@ export default function SevenDayWarningEmail(props: LimitsEmailProps) {
         <EmptySpace height={16} />
         <p style={copyStyle}>
           {`If you aren’t able to upgrade, we'll automatically deactivate the teams over the limit. If you have any questions, or if you'd like to discuss enterprise plans, feel free to `}
-          <a style={linkStyle} href={`mailto:${ContactInfo.EMAIL_LOVE}`}>
+          <a style={linkStyle} href={`mailto:${ContactInfo.EMAIL}`}>
             {'contact us'}
           </a>
           {` — we're happy to help make this process as smooth as possible.`}
         </p>
-        <p style={copyStyle}>{'Parabol Team'}</p>
+        <p style={copyStyle}>{'Retrofabrik Team'}</p>
         <EmptySpace height={16} />
       </EmailBlock>
       <EmailBlock hasBackgroundColor innerMaxWidth={innerMaxWidth}>

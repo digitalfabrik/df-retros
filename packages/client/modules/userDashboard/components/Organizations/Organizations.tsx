@@ -53,7 +53,7 @@ const Organizations = (props: Props) => {
           {'Add New Organization'}
         </Button>
       )
-  useDocumentTitle('My Organizations | Parabol', 'Organizations')
+  useDocumentTitle('My Organizations | Retrofabrik', 'Organizations')
   return (
     <UserSettingsWrapper>
       <SettingsWrapper>

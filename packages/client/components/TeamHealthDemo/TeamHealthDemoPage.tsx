@@ -6,7 +6,7 @@ import TeamHealthDemoBanner from './TeamHealthDemoBanner'
 import TeamHealthDemoRoot from './TeamHealthDemoRoot'
 
 const CONTENT =
-  'Try Parabol’s anonymous team health check, a free alternative to employee engagement pulse surveys. See scores for psychological safety, dependability, clarity, meaning and impact after 5 rounds, plus the discussion and action items that follow. Sample data, no account needed.'
+  'Try Retrofabrik’s anonymous team health check, a free alternative to employee engagement pulse surveys. See scores for psychological safety, dependability, clarity, meaning and impact after 5 rounds, plus the discussion and action items that follow. Sample data, no account needed.'
 
 const getTeamHealthDemoAtmosphere = () => {
   return import(

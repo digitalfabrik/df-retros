@@ -51,10 +51,10 @@ const GenericAuthentication = (props: Props) => {
   const isSSOAuthEnabled = window.__ACTION__.AUTH_SSO_ENABLED
   const isCreate = page === 'create-account'
   const action = isCreate ? CREATE_ACCOUNT_LABEL : SIGNIN_LABEL
-  const pageTitle = `${action} | Parabol`
+  const pageTitle = `${action} | Retrofabrik`
   const metaCopy = isCreate
     ? 'Run better retrospectives, sprint planning and anonymous team health checks that turn engagement feedback into action. Get started in 44 seconds or less.'
-    : 'Access Parabol to run your agile meetings and team health checks. Collaborate, reflect, measure psychological safety, and grow with your team in real time.'
+    : 'Access Retrofabrik to run your agile meetings and team health checks. Collaborate, reflect, measure psychological safety, and grow with your team in real time.'
   useDocumentTitle(pageTitle, action)
   useMetaTagContent(metaCopy)
 
@@ -71,7 +71,7 @@ const GenericAuthentication = (props: Props) => {
 
   const counterAction = isCreate ? SIGNIN_LABEL : CREATE_ACCOUNT_LABEL
   const counterActionSlug = isCreate ? SIGNIN_SLUG : CREATE_ACCOUNT_SLUG
-  const actionCopy = isCreate ? 'Already have an account? ' : 'New to Parabol? '
+  const actionCopy = isCreate ? 'Already have an account? ' : 'New to Retrofabrik? '
   const title = teamName ? `${teamName} is waiting` : action
   const onForgot = () => {
     goToPage('forgot-password', `?email=${emailRef.current?.email()}`)

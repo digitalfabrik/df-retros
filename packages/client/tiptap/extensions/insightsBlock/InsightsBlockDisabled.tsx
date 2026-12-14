@@ -16,7 +16,7 @@ export const InsightsBlockDisabled = () => {
         </div>
         <div className=''>
           <a
-            href={`mailto:${ContactInfo.EMAIL_LOVE}`}
+            href={`mailto:${ContactInfo.EMAIL}`}
             className='no-underline! font-semibold! text-accent!'
           >
             Contact us

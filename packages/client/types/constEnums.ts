@@ -56,9 +56,7 @@ export enum Card {
 }
 
 export enum ContactInfo {
-  TELEPHONE = '+1 772-519-7250',
-  EMAIL_BILLING = 'billing@parabol.co',
-  EMAIL_LOVE = 'love@parabol.co'
+  EMAIL = 'tech@tuerantuer.org'
 }
 
 // TODO refactor into ElementWidth
@@ -304,15 +302,15 @@ export enum Pricing {
 
 export enum Providers {
   JIRA_CLOUD_NAME = 'Jira Cloud',
-  JIRA_CLOUD_DESC = 'Use Jira Cloud issues from within Parabol.',
+  JIRA_CLOUD_DESC = 'Use Jira Cloud issues from within Retrofabrik.',
   CONFLUENCE_NAME = 'Atlassian Confluence',
   CONFLUENCE_DESC = 'Export Pages and meeting summaries as native Confluence pages',
   JIRA_SERVER_NAME = 'Jira Data Center',
-  JIRA_SERVER_DESC = 'Use Jira Data Center Issues from within Parabol.',
+  JIRA_SERVER_DESC = 'Use Jira Data Center Issues from within Retrofabrik.',
   GITHUB_NAME = 'GitHub',
   GCAL_NAME = 'Google Calendar',
-  GCAL_DESC = 'Create Google Calendar events from within Parabol.',
-  GITHUB_DESC = 'Use GitHub Issues from within Parabol.',
+  GCAL_DESC = 'Create Google Calendar events from within Retrofabrik.',
+  GITHUB_DESC = 'Use GitHub Issues from within Retrofabrik.',
   GITHUB_SCOPE = 'read:org,repo',
   GITLAB_NAME = 'GitLab',
   GITLAB_SCOPE = 'api',
@@ -321,11 +319,11 @@ export enum Providers {
   SLACK_NAME = 'Slack',
   SLACK_DESC = 'Push notifications to Slack.',
   AZUREDEVOPS_NAME = 'Azure DevOps',
-  AZUREDEVOPS_DESC = 'Use Azure DevOps Issues from within Parabol.',
+  AZUREDEVOPS_DESC = 'Use Azure DevOps Issues from within Retrofabrik.',
   MSTEAMS_NAME = 'Microsoft Teams',
   MSTEAMS_DESC = 'Push notifications to Microsoft Teams',
   LINEAR_NAME = 'Linear',
-  LINEAR_DESC = 'Use Linear Issues from within Parabol.'
+  LINEAR_DESC = 'Use Linear Issues from within Retrofabrik.'
 }
 
 // Use power of 2 for cheap sense of scale (e.g. 2, 4, 8)

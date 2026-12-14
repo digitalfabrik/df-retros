@@ -70,7 +70,7 @@ export const POPULAR_REPORT_QUESTIONS: readonly PopularReportQuestion[] = [
     subject: 'users',
     title: 'People by last seen',
     question: 'Who hasn’t been seen in 30 days?',
-    description: 'Users who haven’t used Parabol in 30 days',
+    description: 'Users who haven’t used Retrofabrik in 30 days',
     spec: {
       measures: ['LAST_SEEN'],
       breakdown: [{dimension: 'USER'}],

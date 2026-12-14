@@ -55,7 +55,7 @@ export default function NotificationSummaryEmail(props: NotificationSummaryProps
           <span style={{fontWeight: 600}}>
             {`${notificationCount} new ${plural(notificationCount, 'notification')}`}
           </span>
-          {' from Parabol.'}
+          {' from Retrofabrik.'}
         </p>
         {notificationRefs.map((notificationRef, i) => {
           return (
@@ -74,8 +74,8 @@ export default function NotificationSummaryEmail(props: NotificationSummaryProps
         <EmptySpace height={24} />
         <p style={copyStyle}>
           {'If you need anything from us, don’t hesitate to reach out at '}
-          <a style={linkStyle} href={`mailto:${ContactInfo.EMAIL_LOVE}`}>
-            {ContactInfo.EMAIL_LOVE}
+          <a style={linkStyle} href={`mailto:${ContactInfo.EMAIL}`}>
+            {ContactInfo.EMAIL}
           </a>
           {'.'}
         </p>
@@ -84,7 +84,7 @@ export default function NotificationSummaryEmail(props: NotificationSummaryProps
           <br />
           {'- '}
           <a style={linkStyle} href={ExternalLinks.TEAM}>
-            {'Parabol Team'}
+            {'Retrofabrik Team'}
           </a>
         </p>
         <EmptySpace height={16} />

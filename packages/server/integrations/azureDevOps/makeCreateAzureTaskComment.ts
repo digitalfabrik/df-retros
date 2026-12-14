@@ -15,7 +15,7 @@ const makeCreateAzureTaskComment = (
 
   <br>
 
-  <div>Powered by <a href='${ExternalLinks.INTEGRATIONS}'>Parabol</a></div>`
+  <div>Powered by <a href='${ExternalLinks.INTEGRATIONS}'>Retrofabrik</a></div>`
   // TODO: update ExternalLinks.INTEGRATIONS to ExternalLinks.INTEGRATIONS_AZURE once Azure page has been written
 }
 

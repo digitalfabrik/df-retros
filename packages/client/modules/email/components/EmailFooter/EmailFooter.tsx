@@ -32,25 +32,19 @@ const EmailFooter = () => {
           <td>
             <EmptySpace height={8} />
             <div style={finePrintStyle}>
-              {'Parabol, Inc.'}
+              {'Tür an Tür – Digitalfabrik gGmbH'}
               <br />
-              {'1111 6th Ave., Ste 550'}
+              {'Wertachstraße 29'}
               <br />
-              {'PMB 73201'}
+              {'86153 Augsburg'}
               <br />
-              {'San Diego, CA 92101'}
+              {'Germany'}
               <br />
-              {'United States'}
-              <br />
-              <a
-                href={`tel:${ContactInfo.TELEPHONE.replace('-', '').replace(' ', '')}`}
-                title={`Call us: ${ContactInfo.TELEPHONE}`}
-                style={linkStyle}
-              >
-                {ContactInfo.TELEPHONE}
+              <a href={`mailto:${ContactInfo.EMAIL}`} title={ContactInfo.EMAIL} style={linkStyle}>
+                {ContactInfo.EMAIL}
               </a>
               <br />
-              {`©${year} Parabol, Inc.`}
+              {`©${year} Tür an Tür – Digitalfabrik gGmbH`}
             </div>
           </td>
         </tr>

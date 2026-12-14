@@ -81,7 +81,7 @@ const UnpaidTeamModal = (props: Props) => {
             <>
               <p>You can re-activate your teams by upgrading your account.</p>
               <p>
-                If you’d like to keep using Parabol on the Starter Plan, please{' '}
+                If you’d like to keep using Retrofabrik on the Starter Plan, please{' '}
                 <a
                   href={ExternalLinks.CONTACT}
                   target='_blank'

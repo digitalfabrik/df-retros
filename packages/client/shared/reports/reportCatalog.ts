@@ -127,7 +127,7 @@ export const REPORT_MEASURES = {
   ACTIVE_USERS: {
     kind: 'reading',
     label: 'Active users',
-    description: 'People who used Parabol in the 30 days before each point',
+    description: 'People who used Retrofabrik in the 30 days before each point',
     dimensions: [...OVER_TIME, 'TEAM', 'TEAM_LEVEL']
   },
   USERS: {
@@ -139,20 +139,20 @@ export const REPORT_MEASURES = {
   ACTIVE_SHARE: {
     kind: 'share',
     label: 'Active share',
-    description: 'The percentage of users who used Parabol in the 30 days before each point',
+    description: 'The percentage of users who used Retrofabrik in the 30 days before each point',
     dimensions: [...OVER_TIME, 'TEAM', 'TEAM_LEVEL']
   },
   LAST_SEEN: {
     kind: 'latest',
     label: 'Last seen',
-    description: 'When each person last used Parabol, whatever the period',
+    description: 'When each person last used Retrofabrik, whatever the period',
     dimensions: ['USER', 'TEAM', 'TEAM_LEVEL']
   },
   TEAMS_LED: {
     kind: 'count',
     label: 'Teams led',
     description:
-      'The teams each person leads now, whatever the period. Parabol doesn’t keep who led a team before',
+      'The teams each person leads now, whatever the period. Retrofabrik doesn’t keep who led a team before',
     dimensions: ['USER', 'TEAM', 'TEAM_LEVEL'],
     isCurrent: true
   },
@@ -291,7 +291,7 @@ export const REPORT_MEASURES = {
     kind: 'count',
     label: 'New pages',
     description:
-      'Team pages made, by when they were made. By person, who made each. Private pages and the pages Parabol writes for meetings don’t count',
+      'Team pages made, by when they were made. By person, who made each. Private pages and the pages Retrofabrik writes for meetings don’t count',
     dimensions: [...OVER_TIME, 'TEAM', 'TEAM_LEVEL', 'USER']
   },
   HEALTH_SCORE: {
@@ -305,7 +305,7 @@ export const REPORT_MEASURES = {
     kind: 'count',
     label: 'Spend',
     description:
-      'What the organization paid for Parabol, in US dollars, by when each invoice was paid. Only billing leaders and org admins can see it',
+      'What the organization paid for Retrofabrik, in US dollars, by when each invoice was paid. Only billing leaders and org admins can see it',
     dimensions: OVER_TIME,
     unit: 'usd'
   }

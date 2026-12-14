@@ -49,7 +49,7 @@ const ReportsHome = ({queryRef, orgId, period, answer, onPeriodChange}: Props) =
   const {viewer} = usePreloadedQuery<ReportsHomeQuery>(query, queryRef)
   const {organization, organizations} = viewer
   const isViewerOnOrg = organizations.some(({id}) => id === orgId)
-  useDocumentTitle('Reports | Parabol', 'Reports')
+  useDocumentTitle('Reports | Retrofabrik', 'Reports')
   const [askingQuestion, setAskingQuestion] = useState<string | null>(null)
   return (
     <ReportDrawerLayout>

@@ -10,7 +10,7 @@ import {hasAllowlist, isAllowlistedHostname, isBlockedAddress} from './privateIp
 
 const TIMEOUT_MS = 15_000
 const MAX_429_RETRIES = 1
-const USER_AGENT = `Parabol/${__APP_VERSION__} (https://parabol.co)`
+const USER_AGENT = `Retrofabrik/${__APP_VERSION__} (https://github.com/digitalfabrik/retrofabrik)`
 
 // Per-domain serialization to prevent overwhelming external servers with
 // concurrent requests. When multiple fetches target the same hostname, they

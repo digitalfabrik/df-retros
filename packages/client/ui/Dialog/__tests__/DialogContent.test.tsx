@@ -75,7 +75,7 @@ describe('DialogContent', () => {
     const {dialogName, titleWarnings} = await renderOpen(
       <BeginDemoModal isOpen startDemo={() => {}} />
     )
-    expect(dialogName).toBe('Try the Parabol demo')
+    expect(dialogName).toBe('Try the Retrofabrik demo')
     expect(titleWarnings).toEqual([])
   })
 })

@@ -116,7 +116,7 @@ test('ClickUpServerManager.addCreatedBySomeoneElseComment posts plain text namin
     method: 'POST',
     body: {
       comment_text:
-        'Created by Ada for Grace\n\nSee the dashboard of Platform: https://action.parabol.co/team/team1\n\nPowered by Parabol: https://www.parabol.co/integrations',
+        'Created by Ada for Grace\n\nSee the dashboard of Platform: https://action.parabol.co/team/team1\n\nPowered by Retrofabrik: https://www.parabol.co/integrations',
       notify_all: false
     }
   })
@@ -136,6 +136,6 @@ test('ClickUpServerManager.addCreatedBySomeoneElseComment returns the Error, nam
   )
   expect(result).toBeInstanceOf(Error)
   expect((result as Error).message).toBe(
-    'ClickUp workspace 9012345 is not shared with Parabol. Reconnect ClickUp and select it'
+    'ClickUp workspace 9012345 is not shared with Retrofabrik. Reconnect ClickUp and select it'
   )
 })

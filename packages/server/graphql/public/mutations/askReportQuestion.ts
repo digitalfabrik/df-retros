@@ -40,7 +40,7 @@ const askReportQuestion: MutationResolvers['askReportQuestion'] = async (
   }
   const {openAIApi} = new OpenAIServerManager()
   if (!openAIApi)
-    throw new GraphQLError('AI isn’t set up on this Parabol server', {
+    throw new GraphQLError('AI isn’t set up on this Retrofabrik server', {
       extensions: {code: 'NOT_IMPLEMENTED'}
     })
   if (!viewerIsSuperUser && (await hasUsedMonthlyAIQuota(viewerId))) {

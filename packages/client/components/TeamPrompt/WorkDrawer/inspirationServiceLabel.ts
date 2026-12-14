@@ -2,7 +2,7 @@ import type {ServiceEnum} from '../../../__generated__/useGenerateInspirationIte
 import {getClientIntegration} from '../../../integrations/platform/registry'
 
 const inspirationServiceLabel = (service: ServiceEnum) => {
-  if (service === 'PARABOL') return 'Parabol'
+  if (service === 'PARABOL') return 'Retrofabrik'
   return getClientIntegration(service)?.title ?? service
 }
 

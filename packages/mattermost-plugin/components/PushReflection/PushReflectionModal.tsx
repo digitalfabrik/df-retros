@@ -254,12 +254,12 @@ const PushReflectionModal = () => {
     }
     return (
       <Modal
-        title='Add Comment to Parabol Activity'
+        title='Add Comment to Retrofabrik Activity'
         commitButtonLabel='Link team'
         handleClose={handleClose}
         handleCommit={handleLink}
       >
-        <p>There are no Parabol teams linked to this channel yet.</p>
+        <p>There are no Retrofabrik teams linked to this channel yet.</p>
       </Modal>
     )
   }
@@ -270,19 +270,19 @@ const PushReflectionModal = () => {
     }
     return (
       <Modal
-        title='Add Comment to Parabol Activity'
+        title='Add Comment to Retrofabrik Activity'
         commitButtonLabel='Start activity'
         handleClose={handleClose}
         handleCommit={handleStart}
       >
-        <p>There are currently no open retrospective meetings in the linked Parabol teams.</p>
+        <p>There are currently no open retrospective meetings in the linked Retrofabrik teams.</p>
       </Modal>
     )
   }
 
   return (
     <Modal
-      title='Add Comment to Parabol Activity'
+      title='Add Comment to Retrofabrik Activity'
       commitButtonLabel='Add Comment'
       handleClose={handleClose}
       handleCommit={handlePush}

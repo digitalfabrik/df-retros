@@ -124,9 +124,9 @@ const OrgPlanDrawerContent = (props: Props) => {
   if (tier === 'starter') {
     return (
       <DrawerContent>
-        <Title>{'🎉 Welcome to Parabol!'}</Title>
+        <Title>{'🎉 Welcome to Retrofabrik!'}</Title>
         <List>
-          <Subtitle>{'Parabol is your all-in-one agile meeting toolkit, including: '}</Subtitle>
+          <Subtitle>{'Retrofabrik is your all-in-one agile meeting toolkit, including: '}</Subtitle>
           <UL>
             {starterFeatures.map((feature) => (
               <LI key={feature.url}>
@@ -137,7 +137,7 @@ const OrgPlanDrawerContent = (props: Props) => {
           </UL>
         </List>
         <List>
-          <Subtitle>{'Make the most out of Parabol: '}</Subtitle>
+          <Subtitle>{'Make the most out of Retrofabrik: '}</Subtitle>
           <UL>
             {starterAgileResources.map((resource) => (
               <LI key={resource.url}>
@@ -185,7 +185,7 @@ const OrgPlanDrawerContent = (props: Props) => {
         </UL>
       </List>
       <List>
-        <Subtitle>{'Make the most out of Parabol:'}</Subtitle>
+        <Subtitle>{'Make the most out of Retrofabrik:'}</Subtitle>
         <UL>
           <LI>
             {'Cover all of your agile meetings - '}

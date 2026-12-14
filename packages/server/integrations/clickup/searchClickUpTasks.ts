@@ -104,7 +104,7 @@ const searchClickUpTasks = async (
   if (!auth?.accessToken) return new Error('ClickUp is not connected. Reconnect it and try again')
   const {providerUserId} = auth
   if (assignedToViewer && !providerUserId) {
-    return new Error('Reconnect ClickUp so Parabol can find the tasks assigned to you')
+    return new Error('Reconnect ClickUp so Retrofabrik can find the tasks assigned to you')
   }
   const workspaces = await listSearchedWorkspaces(ctx, auth, listIds)
   if (workspaces instanceof Error) return workspaces

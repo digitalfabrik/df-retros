@@ -10,10 +10,10 @@ export const REPORT_UNSUPPORTED_SUBJECTS = [
   'Page views, edits and who edited a page; only who made each team page counts',
   'Whether invitations were accepted',
   'Seats, plans, prices or upcoming invoices; only what was paid counts',
-  'How long meetings lasted, or time spent in Parabol',
+  'How long meetings lasted, or time spent in Retrofabrik',
   'What summaries, comments, answers or tasks say, or their sentiment',
   'Individual Team Health answers, and who gave them',
   'Sprint Poker estimates, story points and velocity',
   'Fields in Jira, GitHub, GitLab, Linear, Azure DevOps or other integrations, beyond tasks pushed to them',
-  'Logins, sessions, page views or clicks, beyond when each person last used Parabol'
+  'Logins, sessions, page views or clicks, beyond when each person last used Retrofabrik'
 ]

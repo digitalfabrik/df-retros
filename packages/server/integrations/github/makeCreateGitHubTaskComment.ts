@@ -12,7 +12,7 @@ const makeCreateGitHubTaskComment = (
   return `Created by ${sanitizedCreator} for ${sanitizedAssignee}
   See the dashboard of [${teamName}](${teamDashboardUrl})
 
-  *Powered by [Parabol](${ExternalLinks.INTEGRATIONS_GITHUB})*`
+  *Powered by [Retrofabrik](${ExternalLinks.INTEGRATIONS_GITHUB})*`
 }
 
 export default makeCreateGitHubTaskComment

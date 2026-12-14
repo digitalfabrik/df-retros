@@ -29,7 +29,7 @@ const TeaserOrgTeamsRow = (props: Props) => {
                 onClick={handleParabolEnterpriseClick}
                 className='font-bold text-accent hover:text-sky-600'
               >
-                Parabol Enterprise
+                Retrofabrik Enterprise
               </a>{' '}
               includes our Org Admin role, which allows you to <strong>see all teams</strong> in
               your organization.

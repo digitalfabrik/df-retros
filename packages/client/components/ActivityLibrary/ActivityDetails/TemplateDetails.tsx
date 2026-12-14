@@ -240,7 +240,7 @@ export const TemplateDetails = (props: Props) => {
       <div className='max-w-[480px]'>
         <div className={type === 'teamHealth' ? 'mb-3' : 'mb-6'}>
           {__typename === 'FixedActivity' && (
-            <div className='font-semibold text-base text-fg-secondary'>Created by Parabol</div>
+            <div className='font-semibold text-base text-fg-secondary'>Created by Retrofabrik</div>
           )}
           {isOwner && (
             <div className='flex items-center justify-between'>

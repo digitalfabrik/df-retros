@@ -68,7 +68,7 @@ const OrgAuthentication = (props: Props) => {
           <div className='border-hairline border-t px-6 pt-6 pb-6'>
             <div className='mb-6 text-base text-fg-primary'>
               Configure your organization as an OAuth 2.0 provider to allow external applications to
-              authenticate with your Parabol organization.
+              authenticate with your Retrofabrik organization.
             </div>
             <OAuthProviderList organizationRef={organization} />
           </div>

@@ -15,7 +15,7 @@ const UserTaskViewRoot = () => {
   const atmosphere = useAtmosphere()
   const {userIds, teamIds, showArchived} = useQueryParameterParser(atmosphere.viewerId)
 
-  useDocumentTitle('Tasks | Parabol', 'Tasks')
+  useDocumentTitle('Tasks | Retrofabrik', 'Tasks')
 
   if (showArchived) {
     return <ArchiveTaskUserRoot userIds={userIds} teamIds={teamIds} />

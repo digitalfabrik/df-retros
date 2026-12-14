@@ -242,7 +242,7 @@ const initDemoTeamMember = (
   const teamMemberId = toTeamMemberId(demoTeamId, userId)
   return {
     __typename: 'TeamMember',
-    email: 'you@parabol.co',
+    email: 'you@example.com',
     id: teamMemberId,
     teamMemberId,
     isLead: idx === 0,

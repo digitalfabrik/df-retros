@@ -16,7 +16,7 @@ interface Props {
 const NewTeam = (props: Props) => {
   const {defaultOrgId, queryRef} = props
   const isDesktop = useBreakpoint(1280)
-  useDocumentTitle('New Team | Parabol', 'New Team')
+  useDocumentTitle('New Team | Retrofabrik', 'New Team')
   const data = usePreloadedQuery<NewTeamQuery>(
     graphql`
       query NewTeamQuery {

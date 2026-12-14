@@ -112,7 +112,7 @@ const ReportAskBox = ({organizationRef, period, onAskingChange}: Props) => {
           return
         }
         setAnswer({
-          reason: reason ?? 'Parabol doesn’t have the data for that report',
+          reason: reason ?? 'Retrofabrik doesn’t have the data for that report',
           suggestedQuestion: suggestion ?? null,
           suggestions: rankPopularReportQuestions(question)
         })

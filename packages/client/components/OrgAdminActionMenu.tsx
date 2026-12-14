@@ -120,10 +120,10 @@ export const OrgAdminActionMenu = (props: Props) => {
             <MenuItem
               onSelect={() => {
                 window.location.href =
-                  'mailto:support@parabol.co?subject=Request to be removed from organization'
+                  'mailto:tech@tuerantuer.org?subject=Request to be removed from organization'
               }}
             >
-              {'Contact support@parabol.co to be removed'}
+              {'Contact tech@tuerantuer.org to be removed'}
             </MenuItem>
           )}
       </MenuContent>

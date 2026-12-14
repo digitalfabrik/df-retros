@@ -250,7 +250,8 @@ const AcceptTeamInvitationMutation: StandardMutation<
               userErrorCode === 'ORGANIZATION_LOCKED'
                 ? {
                     label: 'Contact Sales',
-                    callback: () => window.open('mailto:love@parabol.co?subject=Overdue Payment')
+                    callback: () =>
+                      window.open('mailto:tech@tuerantuer.org?subject=Overdue Payment')
                   }
                 : undefined
           })

@@ -132,7 +132,7 @@ const SummarySheet = (props: Props) => {
     printWindow.document.write(`
       <html>
         <head>
-          <title>Parabol: ${name} Summary</title>
+          <title>Retrofabrik: ${name} Summary</title>
         </head>
         <body>
           ${printStyles}

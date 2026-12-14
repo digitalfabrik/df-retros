@@ -25,7 +25,7 @@ const TimelineEventJoinedParabol = (props: Props) => {
     <TimelineEventCard
       iconName='account_circle'
       timelineEvent={timelineEvent}
-      title={<TimelineEventTitle>You joined Parabol</TimelineEventTitle>}
+      title={<TimelineEventTitle>You joined Retrofabrik</TimelineEventTitle>}
     >
       <TimelineEventBody>
         {'Get started by updating your name and avatar in your '}

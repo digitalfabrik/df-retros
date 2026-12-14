@@ -38,7 +38,7 @@ const UserProfile = ({queryRef}: Props) => {
   const {viewer} = data
   const {identities} = viewer
   const isLocal = identities?.find((identity) => identity?.type === AuthIdentityTypeEnum.LOCAL)
-  useDocumentTitle('My Profile | Parabol', 'My Profile')
+  useDocumentTitle('My Profile | Retrofabrik', 'My Profile')
   return (
     <UserSettingsWrapper>
       <div className='w-full'>

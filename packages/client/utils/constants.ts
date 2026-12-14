@@ -162,25 +162,25 @@ export const SPOTLIGHT_TOP_SECTION_HEIGHT = 236
 export const PARABOL_AI_USER_ID = 'parabolAIUser'
 
 export const readableReasonsToDowngrade = [
-  'Parabol is too expensive',
+  'Retrofabrik is too expensive',
   'Budget changes',
   'Missing key features',
-  `Not using Parabol's paid features`,
+  `Not using Retrofabrik's paid features`,
   'Moving to another tool (please specify)'
 ] as const
 
 export const reasonsToDowngradeLookup = {
-  'Parabol is too expensive': 'tooExpensive',
+  'Retrofabrik is too expensive': 'tooExpensive',
   'Budget changes': 'budgetChanges',
   'Missing key features': 'missingKeyFeatures',
-  "Not using Parabol's paid features": 'notUsingPaidFeatures',
+  "Not using Retrofabrik's paid features": 'notUsingPaidFeatures',
   'Moving to another tool (please specify)': 'anotherTool'
 } as const
 
 export const timelineEventTypeMenuLabels: Record<TimelineEventEnum, string> = {
   retroComplete: 'Retrospective',
   actionComplete: 'Team Check-in',
-  joinedParabol: 'Joined Parabol',
+  joinedParabol: 'Joined Retrofabrik',
   createdTeam: 'New Team Created',
   POKER_COMPLETE: 'Sprint Poker',
   TEAM_PROMPT_COMPLETE: 'Standup',
@@ -213,4 +213,4 @@ export const MAX_USER_UPLOAD_BYTES_FREE = 500_000_000
 export const MAX_USER_UPLOAD_BYTES_PAID = 2_000_000_000
 export const BATCH_ORG_USER_REMOVAL_LIMIT = 100
 export const MAX_FREE_JIRA_EXPORTS = 100
-export const SALES_EMAIL = 'drew@parabol.co'
+export const SALES_EMAIL = 'tech@tuerantuer.org'

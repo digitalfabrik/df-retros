@@ -12,7 +12,7 @@ const PanelTitle = () => {
     <div className='flex items-center'>
       <img width={24} height={24} src={`${assetsPath}/parabol.png`} />
       <div className='ml-[8px] font-bold text-[1.5rem] text-black no-underline'>
-        Parabol{channelName && ` | ${channelName}`}
+        Retrofabrik{channelName && ` | ${channelName}`}
       </div>
     </div>
   )

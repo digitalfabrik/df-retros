@@ -33,7 +33,7 @@ const AppearancePanel = () => {
     <Panel label='Appearance' casing={'capitalize'}>
       <div className='border-hairline border-t p-4'>
         <p className='mb-4 text-fg-secondary text-sm leading-5'>
-          Choose how Parabol looks to you. Select a single theme, or sync with your operating
+          Choose how Retrofabrik looks to you. Select a single theme, or sync with your operating
           system.
         </p>
         <div className='flex flex-col gap-3 sm:flex-row' role='radiogroup' aria-label='Theme'>

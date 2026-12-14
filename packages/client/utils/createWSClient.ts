@@ -131,7 +131,7 @@ const warnIfWebSocketsBlocked = async (atmosphere: Atmosphere) => {
   atmosphere.eventEmitter.emit('addSnackbar', {
     autoDismiss: 0,
     showDismissButton: true,
-    message: `Your network is blocking Parabol’s live connection, so you won’t see your team’s changes as they happen and pages won’t load. Ask your IT team to allow WebSockets to ${window.location.host}`,
+    message: `Your network is blocking Retrofabrik’s live connection, so you won’t see your team’s changes as they happen and pages won’t load. Ask your IT team to allow WebSockets to ${window.location.host}`,
     key: 'firewall'
   })
 }

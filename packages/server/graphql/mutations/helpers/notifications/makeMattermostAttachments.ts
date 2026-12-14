@@ -32,9 +32,9 @@ export const makeFieldsAttachment = (
   header?: FieldAttachmentHeader
 ): FieldAttachment => {
   const defaultHeader = {
-    fallback: 'Parabol has a message for you',
+    fallback: 'Retrofabrik has a message for you',
     author_icon: authorIcon,
-    author_name: 'Parabol',
+    author_name: 'Retrofabrik',
     author_link: ExternalLinks.LANDING_PAGE,
     color: PALETTE.GRAPE_500
   }

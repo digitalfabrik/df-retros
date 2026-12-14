@@ -69,14 +69,14 @@ const InviteToTeamModal = () => {
 
   return (
     <Modal
-      title='Invite Channel to Join Parabol Team'
+      title='Invite Channel to Join Retrofabrik Team'
       commitButtonLabel='Share Invite'
       handleCommit={handleStart}
       handleClose={handleClose}
     >
       {linkedTeams ? (
         <Select
-          label='Parabol Team'
+          label='Retrofabrik Team'
           required={true}
           options={linkedTeams ?? []}
           value={selectedTeam}

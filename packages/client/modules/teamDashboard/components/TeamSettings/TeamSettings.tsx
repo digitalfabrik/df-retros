@@ -56,8 +56,8 @@ const TeamSettings = (props: Props) => {
   const {isLead: viewerIsLead, isOrgAdmin: viewerIsOrgAdmin} = viewerTeamMember
   const lead = teamMembers.find((m) => m.isLead)
   const contact = lead?.user ?? {
-    email: 'love@parabol.co',
-    preferredName: 'Parabol Support'
+    email: 'tech@tuerantuer.org',
+    preferredName: 'Retrofabrik Support'
   }
   return (
     <div className='flex w-full flex-1 flex-col'>

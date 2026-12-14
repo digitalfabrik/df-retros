@@ -55,7 +55,7 @@ export const Page = (props: Props) => {
   const {id: pageId, isDatabase, title} = page
   const showConfluenceExport = !!viewer?.organizations.some((org) => org.hasConfluenceExport)
   const documentTitle = title || 'Untitled'
-  useDocumentTitle(`${documentTitle} | Parabol`, documentTitle)
+  useDocumentTitle(`${documentTitle} | Retrofabrik`, documentTitle)
   const {provider, synced} = usePageProvider(pageId)
   const isPageGenerating = useIsPageStreaming(provider)
   usePrintShortcut()

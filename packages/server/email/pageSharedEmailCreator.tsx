@@ -2,14 +2,14 @@ import ReactDOMServer from 'react-dom/server'
 import PageSharedInvite, {type PageSharedInviteProps, pageRoles} from './PageSharedInvite'
 
 const subjectLine = (ownerName: string): string =>
-  `${ownerName} has shared a Page with you on Parabol`
+  `${ownerName} has shared a Page with you on Retrofabrik`
 
 const teamInviteText = (props: Omit<PageSharedInviteProps, 'title'>) => {
   const {ownerName, ownerEmail, pageName, pageLink, role} = props
   const pageAccess = pageRoles[role] || 'view'
 
   const owner = ownerName ? `${ownerName} (${ownerEmail})` : ownerEmail
-  const page = pageName ? `this page in Parabol: ${pageName}` : 'a page in Parabol'
+  const page = pageName ? `this page in Retrofabrik: ${pageName}` : 'a page in Retrofabrik'
 
   return `
 ${owner} has invited you to ${pageAccess} ${page}
@@ -17,7 +17,7 @@ ${owner} has invited you to ${pageAccess} ${page}
 Open Page here: ${pageLink}
 
 Your friends,
-The Parabol Product Team
+The Retrofabrik Team
 `
 }
 

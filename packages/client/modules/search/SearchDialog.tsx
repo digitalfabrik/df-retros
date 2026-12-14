@@ -48,7 +48,7 @@ export const GlobalSearchDialog = () => {
           <DialogTitle>Search</DialogTitle>
         </VisuallyHidden>
         <VisuallyHidden asChild>
-          <DialogDescription>Search for pages and content in Parabol</DialogDescription>
+          <DialogDescription>Search for pages and content in Retrofabrik</DialogDescription>
         </VisuallyHidden>
         <SearchDialogContent closeSearch={closeSearch} initialQuery={initialQuery} />
       </DialogContent>

@@ -12,7 +12,7 @@ const LogoBlock = (props: Props) => {
   return (
     <div className={cn('box-content flex select-none items-end justify-center p-2', className)}>
       <Link className='block' title='My Dashboard' to='/meetings' onClick={onClick}>
-        <img className='block w-8' crossOrigin='' alt='Parabol' src={logoMarkPurple} />
+        <img className='block w-8' crossOrigin='' alt='Retrofabrik' src={logoMarkPurple} />
       </Link>
     </div>
   )

@@ -75,7 +75,7 @@ const ScopePhaseAreaConnect = (props: Props) => {
         className='cursor-pointer pt-6 text-accent outline-none hover:text-sky-600 focus:text-sky-600 active:text-sky-600'
         onClick={gotoParabol}
       >
-        Or add new tasks in Parabol
+        Or add new tasks in Retrofabrik
       </span>
     </div>
   )

@@ -1,6 +1,6 @@
 import {isClientOutdated} from './connectedServerVersion'
 
-export const STALE_CLIENT_NOTE = 'You’re on an older version of Parabol. Reload to update it.'
+export const STALE_CLIENT_NOTE = 'You’re on an older version of Retrofabrik. Reload to update it.'
 
 const MAX_SERVER_ERROR_MESSAGES = 20
 const serverErrorMessages: string[] = []

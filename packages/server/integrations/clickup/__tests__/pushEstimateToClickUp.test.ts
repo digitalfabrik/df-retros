@@ -328,7 +328,7 @@ describe('pushEstimateToClickUp', () => {
       method: 'POST',
       body: {
         comment_text:
-          'Story Points: 5\n\nSee the discussion in Sprint Poker #3: https://action.parabol.co/meet/meeting1/estimate/1\n\nPowered by Parabol: https://www.parabol.co/resources/sprint-poker-meetings',
+          'Story Points: 5\n\nSee the discussion in Sprint Poker #3: https://action.parabol.co/meet/meeting1/estimate/1\n\nPowered by Retrofabrik: https://www.parabol.co/resources/sprint-poker-meetings',
         notify_all: false
       }
     })

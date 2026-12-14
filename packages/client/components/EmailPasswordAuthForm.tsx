@@ -209,7 +209,9 @@ const EmailPasswordAuthForm = forwardRef((props: Props, ref: any) => {
     const {value: email} = emailRes
     const signInWithSSOSucceeded = await tryLoginWithSSO(email)
     if (isSSO && !signInWithSSOSucceeded) {
-      onError(new Error('This domain is not configured for SSO. Please contact support@parabol.co'))
+      onError(
+        new Error('This domain is not configured for SSO. Please contact tech@tuerantuer.org')
+      )
       return
     }
     if (signInWithSSOSucceeded || passwordRes.error) return

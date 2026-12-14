@@ -87,7 +87,7 @@ const Brand = () => {
     <Section style={{marginTop: '32px'}}>
       <Img
         src={`${ExternalLinks.EMAIL_CDN}email-header-branding-color.png`}
-        alt='Parabol'
+        alt='Retrofabrik'
         style={{marginBottom: '8px'}}
         {...EMAIL_CORS_OPTIONS}
       />
@@ -184,7 +184,7 @@ const PageAccessRequest = (props: PageAccessRequestProps) => {
                         <>
                           {' requested to '}
                           <b>{pageAccess}</b>
-                          {` ${pageName ? 'this' : 'a'} page in Parabol.`}
+                          {` ${pageName ? 'this' : 'a'} page in Retrofabrik.`}
                         </>
                       )}
                     </td>

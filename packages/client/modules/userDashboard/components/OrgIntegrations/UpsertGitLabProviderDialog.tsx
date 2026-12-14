@@ -80,7 +80,7 @@ const UpsertGitLabProviderDialog = (props: Props) => {
           </div>
           <div className='flex items-center p-2'>
             <div className='w-36'>Name</div>
-            <div>Parabol</div>
+            <div>Retrofabrik</div>
           </div>
           <div className='flex items-center px-2'>
             <div className='w-36'>Redirect URI</div>

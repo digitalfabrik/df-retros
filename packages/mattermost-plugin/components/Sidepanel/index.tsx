@@ -17,7 +17,7 @@ const SidePanelRoot = () => {
       ) : (
         <div>
           <p className='py-4'>
-            You are not logged in to Parabol.
+            You are not logged in to Retrofabrik.
             <br />
             Please{' '}
             <a href={`${parabolUrl}/signin`} target='_blank' rel='noopener noreferrer'>

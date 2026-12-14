@@ -54,7 +54,7 @@ const requestReportSpec = async ({question, teams, levels, today, timeZone, comp
         'suggestion' in answer && typeof answer.suggestion === 'string' ? answer.suggestion : ''
       return {
         spec: null,
-        reason: reason || 'Parabol doesn’t have the data for that report',
+        reason: reason || 'Retrofabrik doesn’t have the data for that report',
         suggestion: suggestion.trim() || null,
         aiSpec,
         tokenCost
@@ -71,13 +71,13 @@ const requestReportSpec = async ({question, teams, levels, today, timeZone, comp
       {role: 'assistant', content: completion.content ?? ''},
       {
         role: 'user',
-        content: `Parabol can't run that spec: ${problem}. Answer again with a spec that follows every rule, or set canAnswer to false.`
+        content: `Retrofabrik can't run that spec: ${problem}. Answer again with a spec that follows every rule, or set canAnswer to false.`
       }
     )
   }
   return {
     spec: null,
-    reason: 'AI couldn’t make a report Parabol can run for that question',
+    reason: 'AI couldn’t make a report Retrofabrik can run for that question',
     suggestion: null,
     aiSpec,
     tokenCost

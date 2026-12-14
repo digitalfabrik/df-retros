@@ -31,7 +31,7 @@ const updateCommentContent: MutationResolvers['updateCommentContent'] = async (
     })
   }
   if (createdBy !== viewerId && createdBy !== PARABOL_AI_USER_ID) {
-    throw new GraphQLError('Can only update your own comment or Parabol AI comments', {
+    throw new GraphQLError('Can only update your own comment or Retrofabrik AI comments', {
       extensions: {code: 'FORBIDDEN'}
     })
   }

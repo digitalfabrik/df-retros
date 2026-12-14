@@ -62,7 +62,7 @@ const toggleFeatureFlag: MutationResolvers['toggleFeatureFlag'] = async (
     throw new GraphQLError('Feature flag not found or expired', {extensions: {code: 'NOT_FOUND'}})
   }
   if (!featureFlag.isPublic) {
-    throw new GraphQLError('Contact love@parabol.co to enable this feature flag', {
+    throw new GraphQLError('Contact tech@tuerantuer.org to enable this feature flag', {
       extensions: {code: 'FORBIDDEN'}
     })
   }

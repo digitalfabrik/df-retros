@@ -191,7 +191,7 @@ const CreateTaskModal = () => {
       </div>
       {teams ? (
         <Select
-          label='Parabol Team'
+          label='Retrofabrik Team'
           required={true}
           options={teams ?? []}
           value={selectedTeam}

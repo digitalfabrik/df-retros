@@ -41,7 +41,7 @@ describe('GitHubOAuth2Manager', () => {
     expect(mockedFetch).toHaveBeenCalledWith('https://api.github.com/user', {
       headers: {
         Authorization: 'Bearer gho_x',
-        'User-Agent': 'Parabol',
+        'User-Agent': 'Retrofabrik',
         Accept: 'application/vnd.github+json'
       }
     })

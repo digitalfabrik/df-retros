@@ -12,7 +12,7 @@ export const getConnectErrorMessage = (
   if (message !== ERROR_POPUP_CLOSED || !authorizationHelpUrl) return message
   return (
     <>
-      Having trouble authorizing Parabol? Try our{' '}
+      Having trouble authorizing Retrofabrik? Try our{' '}
       <a href={authorizationHelpUrl} target='_blank' rel='noreferrer'>
         troubleshooting guide
       </a>

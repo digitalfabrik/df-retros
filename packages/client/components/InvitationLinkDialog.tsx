@@ -44,11 +44,11 @@ const InvitationLinkDialog = (props: Props) => {
     return <TeamInvitationErrorNotFound isMassInvite />
   }
   const {errorType, teamName} = massInvitation
-  const pageTitle = teamName ? `${teamName} | Parabol` : 'Join | Parabol'
-  const pageName = teamName ? `Join ${teamName}` : 'Join Parabol'
+  const pageTitle = teamName ? `${teamName} | Retrofabrik` : 'Join | Retrofabrik'
+  const pageName = teamName ? `Join ${teamName}` : 'Join Retrofabrik'
   const metaCopy = teamName
-    ? `Join ${teamName} on Parabol, the open-source tool for effective agile meetings, structured async collaboration, and anonymous team health checks.`
-    : `Join Parabol, the open-source tool for effective agile meetings, structured async collaboration, and anonymous team health checks.`
+    ? `Join ${teamName} on Retrofabrik, the open-source tool for effective agile meetings, structured async collaboration, and anonymous team health checks.`
+    : `Join Retrofabrik, the open-source tool for effective agile meetings, structured async collaboration, and anonymous team health checks.`
   // biome-ignore lint/correctness/useHookAtTopLevel: legacy
   useDocumentTitle(pageTitle, pageName)
   // biome-ignore lint/correctness/useHookAtTopLevel: legacy

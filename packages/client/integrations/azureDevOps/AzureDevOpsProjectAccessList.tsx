@@ -32,7 +32,7 @@ const AzureDevOpsProjectAccessList = (props: Props) => {
         {organizations.length === 0 && (
           <p className='m-0 px-3 py-6 text-center text-fg-secondary text-sm'>
             {projects.length === 0
-              ? 'Your Azure DevOps account has no projects Parabol can see.'
+              ? 'Your Azure DevOps account has no projects Retrofabrik can see.'
               : 'No projects match that filter.'}
           </p>
         )}

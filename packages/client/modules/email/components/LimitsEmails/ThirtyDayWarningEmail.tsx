@@ -39,16 +39,16 @@ export default function ThirtyDayWarningEmail(props: LimitsEmailProps) {
         <p style={{...copyStyle, marginBottom: '0px'}}>
           {'This is a friendly note to let you know that '}
           <span style={{fontWeight: 600}}>
-            {`${orgName} has officially reached ${Threshold.MAX_STARTER_TIER_TEAMS} active teams on Parabol`}
+            {`${orgName} has officially reached ${Threshold.MAX_STARTER_TIER_TEAMS} active teams on Retrofabrik`}
           </span>
           {
-            ' - congrats! We love to see organizations finding value in Parabol and improving their teams in the process.'
+            ' - congrats! We love to see organizations finding value in Retrofabrik and improving their teams in the process.'
           }
         </p>
         <EmptySpace height={16} />
         <p style={{...copyStyle}}>
           {`As a reminder: `}
-          <span style={{fontWeight: 600}}>{`Parabol's `}</span>
+          <span style={{fontWeight: 600}}>{`Retrofabrik's `}</span>
           <a style={linkStyle} href={ExternalLinks.PRICING_LINK}>
             {'Starter Plan'}
           </a>
@@ -57,7 +57,7 @@ export default function ThirtyDayWarningEmail(props: LimitsEmailProps) {
           <a style={linkStyle} href={billingURL}>
             {'upgrade your account'}
           </a>
-          {` to continue using Parabol with all of your teams.`}
+          {` to continue using Retrofabrik with all of your teams.`}
         </p>
         <Button url={billingURL}>{'Upgrade'}</Button>
         <EmptySpace height={16} />
@@ -67,12 +67,12 @@ export default function ThirtyDayWarningEmail(props: LimitsEmailProps) {
             style={{fontWeight: 600}}
           >{`in ${Threshold.STARTER_TIER_LOCK_AFTER_DAYS} days your account will revert to the ${Threshold.MAX_STARTER_TIER_TEAMS} teams `}</span>
           {`allowed on the Starter plan. Feel free to `}
-          <a style={linkStyle} href={`mailto:${ContactInfo.EMAIL_LOVE}`}>
+          <a style={linkStyle} href={`mailto:${ContactInfo.EMAIL}`}>
             {'contact us'}
           </a>
           {` with any questions — we’re here to help!`}
         </p>
-        <p style={copyStyle}>{'Parabol Team'}</p>
+        <p style={copyStyle}>{'Retrofabrik Team'}</p>
         <EmptySpace height={16} />
       </EmailBlock>
       <EmailBlock hasBackgroundColor innerMaxWidth={innerMaxWidth}>

@@ -24,7 +24,7 @@ const TeamPromptTemplateList = (props: Props) => {
       label: team.organization.name,
       templates: templates.filter(({orgId, scope}) => orgId !== 'aGhostOrg' && scope !== 'TEAM')
     },
-    {label: 'Parabol', templates: templates.filter(({orgId}) => orgId === 'aGhostOrg')}
+    {label: 'Retrofabrik', templates: templates.filter(({orgId}) => orgId === 'aGhostOrg')}
   ].filter((section) => section.templates.length > 0)
 
   return (

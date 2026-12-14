@@ -456,7 +456,7 @@ class AzureDevOpsServerManager implements TaskIntegrationManager {
     const comment = `<div><b>${dimensionName}: ${finalScore}</b></div>
     <div>See the <a href='${discussionURL}'>discussion</a> in ${meetingName}</div>
 
-    <div>Powered by <a href='${ExternalLinks.GETTING_STARTED_SPRINT_POKER}'>Parabol</a></div>`
+    <div>Powered by <a href='${ExternalLinks.GETTING_STARTED_SPRINT_POKER}'>Retrofabrik</a></div>`
     return this.addComment(instanceId, projectId, workItemId, comment)
   }
 }

@@ -104,8 +104,8 @@ const AzureDevOpsProjectAccessForm = (props: Props) => {
       </RadioGroup>
       {!availableProjects && (
         <p role='alert' className='mt-4 mb-0 text-fg-error text-sm'>
-          Parabol couldn’t reach Azure DevOps, so only the projects you already share are listed.
-          Try again, or reconnect Azure DevOps.
+          Retrofabrik couldn’t reach Azure DevOps, so only the projects you already share are
+          listed. Try again, or reconnect Azure DevOps.
         </p>
       )}
       {!sharesAll && (

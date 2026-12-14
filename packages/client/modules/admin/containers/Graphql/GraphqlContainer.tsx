@@ -134,7 +134,7 @@ const GraphqlContainer = () => {
       <GraphiQL fetcher={fetcher}>
         <GraphiQL.Logo>
           <Link to={'/'}>
-            <img crossOrigin='' alt='Parabol' src={logo} className={'flex'} />
+            <img crossOrigin='' alt='Retrofabrik' src={logo} className={'flex'} />
           </Link>
         </GraphiQL.Logo>
         {!isSuperUser && (

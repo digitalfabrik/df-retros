@@ -38,7 +38,7 @@ const NewMeetingSidebarUpgradeBlock = (props: Props) => {
           />
         </div>
         <div className='font-semibold text-[14px] text-fg-primary leading-4'>
-          🎉 We’re glad you love Parabol!
+          🎉 We’re glad you love Retrofabrik!
         </div>
         <div className='mt-2 text-fg-primary text-xs'>
           You've exceeded the two-team limit. To make sure you don't lose access, upgrade to the

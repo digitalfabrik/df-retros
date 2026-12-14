@@ -96,7 +96,7 @@ const ConfigureNotificationsModal = () => {
       commitButtonLabel='Done'
     >
       <Select
-        label='Choose Parabol Team'
+        label='Choose Retrofabrik Team'
         required={true}
         value={selectedTeam}
         options={linkedTeams}
