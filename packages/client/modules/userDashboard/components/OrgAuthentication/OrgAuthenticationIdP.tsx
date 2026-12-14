@@ -4,19 +4,17 @@ import {CheckCircle, ErrorOutline, KeyboardArrowDown, KeyboardArrowUp} from '~/u
 import type {OrgAuthenticationIdP_saml$key} from '../../../../__generated__/OrgAuthenticationIdP_saml.graphql'
 import {cn} from '../../../../ui/cn'
 import OrgAuthenticationMetadata from './OrgAuthenticationMetadata'
-import OrgAuthenticationSCIM from './OrgAuthenticationSCIM'
 import OrgAuthenticationSignOnUrl from './OrgAuthenticationSignOnUrl'
 
 interface Props {
   samlRef: OrgAuthenticationIdP_saml$key
   isOrgAdmin: boolean
-  scimEnabled: boolean
   isOpen: boolean
   onToggle: () => void
 }
 
 const OrgAuthenticationIdP = (props: Props) => {
-  const {samlRef, isOrgAdmin, scimEnabled, isOpen, onToggle} = props
+  const {samlRef, isOrgAdmin, isOpen, onToggle} = props
   const saml = useFragment(
     graphql`
       fragment OrgAuthenticationIdP_saml on SAML {
@@ -25,7 +23,6 @@ const OrgAuthenticationIdP = (props: Props) => {
         metadataURL
         ...OrgAuthenticationSignOnUrl_saml
         ...OrgAuthenticationMetadata_saml
-        ...OrgAuthenticationSCIM_saml
       }
     `,
     samlRef
@@ -70,16 +67,6 @@ const OrgAuthenticationIdP = (props: Props) => {
         <div key={metadataURL ?? 'disconnected'} className='border-hairline border-t pt-6 pl-10'>
           <OrgAuthenticationSignOnUrl samlRef={saml} />
           <OrgAuthenticationMetadata samlRef={saml} isOrgAdmin={isOrgAdmin} />
-          <div className='border-hairline border-t pt-5'>
-            <div className='px-6 pb-3 font-semibold text-base text-fg-primary leading-6'>
-              SCIM Provisioning
-            </div>
-            <OrgAuthenticationSCIM
-              samlRef={saml}
-              scimEnabled={scimEnabled}
-              isOrgAdmin={isOrgAdmin}
-            />
-          </div>
         </div>
       )}
     </div>

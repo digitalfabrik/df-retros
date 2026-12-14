@@ -248,21 +248,6 @@ type Mutation {
     @scope(name: ORGS_WRITE)
 
   """
-  Update SCIM settings for a SAML identity provider
-  """
-  updateSCIM(
-    """
-    The SAML identity provider to update SCIM for
-    """
-    samlId: ID!
-
-    """
-    The authentication type. SCIM will be disabled if set to null
-    """
-    authenticationType: SCIMAuthenticationTypeEnum
-  ): UpdateSCIMPayload! @scope(name: ORGS_WRITE)
-
-  """
   Disconnect a SAML identity provider: clears its metadata and SCIM credentials so its users sign in with email. Its email domains stay reserved
   """
   disconnectSAML(

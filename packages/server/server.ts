@@ -19,7 +19,6 @@ import authorizeHandler from './oauth2/authorizeHandler'
 import tokenHandler from './oauth2/tokenHandler'
 import PWAHandler from './PWAHandler'
 import {schemaProxyHandler} from './schemaProxyHandler'
-import {registerSCIMHandlers} from './scim/SCIMHandler'
 import selfHostedHandler from './selfHostedHandler'
 import socketDrainSchedule from './socketDrainSchedule'
 import {createStaticFileHandler} from './staticFileHandler'
@@ -106,7 +105,6 @@ const app = uws
   .post('/oauth/token', traceHttpRoute('/oauth/token', tokenHandler))
   .ws('/yjs', hocusPocusHandler)
   .ws('/*', wsHandler)
-registerSCIMHandlers(app, '/scim')
 
 if (ENABLE_STATIC_FILE_HANDLER) {
   app.get('/static/*', createStaticFileHandler('/static/'))

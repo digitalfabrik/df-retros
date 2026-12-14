@@ -555,7 +555,6 @@ const permissionMap: PermissionMap<Resolvers> = {
       'retroReflectionGroups'
     ),
     updateRetroMaxVotes: isMeetingMember<'Mutation.updateRetroMaxVotes'>('args.meetingId'),
-    updateSCIM: hasOrgRole<'Mutation.updateSCIM'>('args.samlId', 'ORG_ADMIN', 'saml'),
     updateTask: isTeamMember<'Mutation.updateTask'>('args.updatedTask.id', 'tasks'),
     updateTaskDueDate: isTeamMember<'Mutation.updateTaskDueDate'>('args.taskId', 'tasks'),
     updateTeamName: isTeamMember<'Mutation.updateTeamName'>('args.updatedTeam.id'),

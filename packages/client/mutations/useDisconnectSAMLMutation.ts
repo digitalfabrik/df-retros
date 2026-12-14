@@ -10,10 +10,6 @@ const mutation = graphql`
       saml {
         id
         metadataURL
-        scimAuthenticationType
-        scimCensoredBearerToken
-        scimOAuthClientId
-        scimCensoredOAuthClientSecret
       }
     }
   }
