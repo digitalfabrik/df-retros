@@ -1,0 +1,56 @@
+name: Release
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        id: setup
+        uses: ./.github/actions/setup
+
+      # --no-deps bundles node_modules into dist, so the server needs neither the repo nor pnpm, only the same Node major
+      - name: Build for release
+        env:
+          NODE_OPTIONS: "--max_old_space_size=8192"
+        run: pnpm build --no-deps
+
+      - name: Package the build
+        id: package
+        run: |
+          NAME="retrofabrik-${GITHUB_REF_NAME//\//-}-node${{ steps.setup.outputs.node-version }}-linux-x64"
+          # the bundles find the project root, and with it .env, by pnpm-lock.yaml
+          tar --create --gzip --file "$NAME.tar.gz" build dist pnpm-lock.yaml
+          sha256sum "$NAME.tar.gz" > "$NAME.tar.gz.sha256"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Attach to the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.package.outputs.name }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+          gh release upload "$GITHUB_REF_NAME" "$NAME.tar.gz" "$NAME.tar.gz.sha256" --clobber
+
+      - name: Keep the build of a manual run
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: |
+            ${{ steps.package.outputs.name }}.tar.gz
+            ${{ steps.package.outputs.name }}.tar.gz.sha256
+          retention-days: 14
