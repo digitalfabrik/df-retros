@@ -89,9 +89,8 @@ const rewriteIndexHTML = () => {
   }
 
   const skeleton = fs.readFileSync(path.join(clientDir, 'skeleton.html'), 'utf8')
-  // Hide staging & PPMIs from search engines
-  const noindex =
-    process.env.HOST === 'action.parabol.co' ? '' : `<meta name="robots" content="noindex"/>`
+  // an internal tool, so keep every instance out of search engines
+  const noindex = `<meta name="robots" content="noindex"/>`
   const keys = `<script>window.__ACTION__=${JSON.stringify(clientKeys)}</script>`
   // unfurlers need an absolute URL, but a PPMI with PROXY_CDN has a relative public path
   const socialCardURL = new URL(socialCard, appOrigin).href

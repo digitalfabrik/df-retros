@@ -1,6 +1,5 @@
 import {PALETTE} from 'parabol-client/styles/paletteV3'
 import {FONT_FAMILY} from 'parabol-client/styles/typographyV2'
-import {MEETING_NAME} from 'parabol-client/utils/constants'
 
 const promptStyle = {
   color: PALETTE.SLATE_700,
@@ -24,13 +23,12 @@ const textStyle = {
 }
 
 interface Props {
-  hasLearningLink: boolean
   isDemo: boolean
   prompt: string
   tagline: string
 }
 const ContactUsFooter = (props: Props) => {
-  const {hasLearningLink, isDemo, prompt, tagline} = props
+  const {isDemo, prompt, tagline} = props
   if (isDemo) return null
   return (
     <>
@@ -56,22 +54,6 @@ const ContactUsFooter = (props: Props) => {
           </a>
         </td>
       </tr>
-      {hasLearningLink && (
-        <tr>
-          <td align='center' style={textStyle}>
-            <a
-              href='https://focus.parabol.co/how-to-navigate-uncertainty-fc0dfaaf3830'
-              rel='noopener noreferrer'
-              style={linkStyle}
-              target='_blank'
-              title='Navigate uncertainty with the Retrofabrik Rhythm'
-            >
-              Learn More
-            </a>
-            {` about the ${MEETING_NAME} Process.`}
-          </td>
-        </tr>
-      )}
     </>
   )
 }

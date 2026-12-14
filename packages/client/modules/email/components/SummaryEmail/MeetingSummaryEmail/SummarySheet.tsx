@@ -2,7 +2,6 @@ import graphql from 'babel-plugin-relay/macro'
 import type {SummarySheet_meeting$key} from 'parabol-client/__generated__/SummarySheet_meeting.graphql'
 import CreateAccountSection from 'parabol-client/modules/demo/components/CreateAccountSection'
 import {sheetShadow} from 'parabol-client/styles/elevation'
-import {ACTION} from 'parabol-client/utils/constants'
 import {useRef} from 'react'
 import {useFragment} from 'react-relay'
 import {Link} from 'react-router'
@@ -283,7 +282,6 @@ const SummarySheet = (props: Props) => {
         )}
         <ContactUsFooter
           isDemo={isDemo}
-          hasLearningLink={meetingType === ACTION}
           prompt={`How’d your meeting go?`}
           tagline='We’re eager for your feedback!'
         />
