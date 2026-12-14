@@ -127,6 +127,7 @@ export enum DemoIntegration {
 }
 
 export enum ExternalLinks {
+  SOURCE_CODE = 'https://github.com/digitalfabrik/retrofabrik',
   EMAIL_CDN = 'https://action-files.parabol.co/static/email/',
   LOGO = 'https://action-files.parabol.co/static/favicon-with-more-padding.jpeg',
   PRICING_LINK = 'https://www.parabol.co/pricing/',
