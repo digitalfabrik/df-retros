@@ -156,11 +156,11 @@ export enum ExternalLinks {
   INTEGRATIONS_SUPPORT_MSTEAMS = 'https://www.parabol.co/integrations/msteams',
   INTEGRATIONS_SUPPORT_AZUREDEVOPS = 'https://www.parabol.co/integrations/azure-devops',
   INTEGRATIONS_SUPPORT_SLACK = 'https://www.parabol.co/integrations/slack',
-  RESOURCES = 'https://www.parabol.co/resources',
-  SUPPORT = 'https://www.parabol.co/support',
-  CONTACT = 'https://www.parabol.co/contact',
-  TEAM = 'https://www.parabol.co/team/',
-  LANDING_PAGE = 'https://www.parabol.co/'
+  RESOURCES = 'https://github.com/digitalfabrik/retrofabrik',
+  SUPPORT = 'https://github.com/digitalfabrik/retrofabrik#readme',
+  CONTACT = 'mailto:tech@tuerantuer.org',
+  TEAM = 'https://github.com/digitalfabrik/retrofabrik',
+  LANDING_PAGE = 'https://github.com/digitalfabrik/retrofabrik'
 }
 
 export enum Filter {
