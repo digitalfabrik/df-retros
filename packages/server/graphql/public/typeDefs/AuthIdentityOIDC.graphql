@@ -1,0 +1,19 @@
+"""
+An authentication strategy that uses the OpenID Connect provider configured with OIDC_ISSUER, e.g. Keycloak. Present on a user when they have signed in through that provider.
+"""
+type AuthIdentityOIDC implements AuthIdentity {
+  """
+  True if the provider vouches for the email address of this identity
+  """
+  isEmailVerified: Boolean!
+
+  """
+  The authentication strategy discriminator. Always OIDC for this type.
+  """
+  type: AuthIdentityTypeEnum!
+
+  """
+  The subject (sub claim) the provider identifies this user by
+  """
+  id: ID!
+}
