@@ -62,6 +62,8 @@ interface Window {
     AUTH_GOOGLE_ENABLED: boolean
     AUTH_MICROSOFT_ENABLED: boolean
     AUTH_SSO_ENABLED: boolean
+    AUTH_OIDC_ENABLED: boolean
+    oidc: {clientId: string; authorizationEndpoint: string; providerName: string}
     microsoftTenantId: string
     microsoft: string
     GLOBAL_BANNER_ENABLED: boolean

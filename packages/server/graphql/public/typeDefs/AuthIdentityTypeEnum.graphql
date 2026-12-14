@@ -14,4 +14,8 @@ enum AuthIdentityTypeEnum {
   OAuth 2.0 authentication via Microsoft (Azure AD / Entra ID). The user logs in through Microsoft and Parabol receives a verified Microsoft ID token. Includes a tenant ID (tid) that identifies the user's Microsoft organization, enabling tenant-scoped SSO enforcement.
   """
   MICROSOFT
+  """
+  OpenID Connect authentication via the provider configured with OIDC_ISSUER, e.g. Keycloak. The ID token is fetched directly from the provider's token endpoint.
+  """
+  OIDC
 }
